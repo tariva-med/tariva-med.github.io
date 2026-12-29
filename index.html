@@ -1,54 +1,151 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TARIVA MED</title>
-  <meta name="description" content="TARIVA MED: summarized medical notes for medical students, with an AI study assistant that answers only from the notes.">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TARIVA MED</title>
+<meta name="claude:search" content="Website for TARIVA MED, a study app for medical students. It shows full study notes and short exam notes, the subject list, the voice assistant and the plans. A switch turns the whole page from blue study mode to orange exam mode.">
+<meta name="description" content="TARIVA MED is a study app for medical students: full study notes, short exam notes, and an assistant you can talk to.">
+<link rel="canonical" href="https://med.tarivaholdings.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TARIVA MED">
+<meta property="og:description" content="A study app for medical students: full study notes, short exam notes, and an assistant you can talk to.">
+<meta property="og:url" content="https://med.tarivaholdings.com/">
+<meta property="og:image" content="https://med.tarivaholdings.com/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070a12">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try{if(location.hash==='#exam'||localStorage.getItem('mode')==='exam')document.documentElement.dataset.mode='exam'}catch(e){}</script>
 </head>
 <body>
-  <header>
-    <a class="brand" href="./">TARIVA MED</a>
-    <nav>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-    </nav>
-  </header>
-  <main>
-    <h1>Medical notes that get to the point</h1>
-    <p class="lede">TARIVA MED is a revision app for medical students: clear, summarized notes with diagrams, and a study assistant that answers your questions from those notes only.</p>
-    <p><span class="pill">Coming soon to Google Play and the App Store</span></p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="./" aria-label="TARIVA MED home"><img src="img/mark.svg" alt="" width="36" height="36"><span>TARIVA <b>MED</b></span></a>
+  <nav aria-label="Sections"><a href="#notes">Notes</a><a href="#subjects">Subjects</a><a href="#assistant">Assistant</a><a href="#plans">Plans</a></nav>
+  <div class="modes" role="group" aria-label="Page mode">
+    <button type="button" data-set="study" aria-pressed="true"><i class="f" aria-hidden="true">&#xe8f2;</i>Study</button>
+    <button type="button" data-set="exam" aria-pressed="false"><i class="f" aria-hidden="true">&#xe2de;</i>Exam</button>
+  </div>
+</div></header>
 
-    <div class="cards">
-      <div class="card">
-        <h3>Summarized notes</h3>
-        <p>Concise, well-structured notes across the medical subjects, with diagrams and tables, free to read.</p>
+<main id="main">
+<section class="hero">
+  <div class="core"><canvas id="core" role="img" aria-label="TARIVA, the app's assistant: a sphere of light circled by its three helpers, Lumen, Pilot and Quill"></canvas></div>
+  <div class="wrap"><div>
+    <h1><span class="s">Medical notes for learning it properly</span><span class="x">Medical notes for the night before</span></h1>
+    <p class="lede s">TARIVA MED is a study app for medical students. Read the full note while you're learning a topic, then switch to the exam version when time is short. An assistant called TARIVA answers your questions out loud.</p>
+    <p class="lede x">Short, high-yield notes. An assistant that answers out loud. Made for medical students.</p>
+    <div class="act">
+      <button class="btn s" type="button" data-set="exam"><i class="f" aria-hidden="true">&#xe2de;</i>Turn on exam mode</button>
+      <button class="btn x" type="button" data-set="study"><i class="f" aria-hidden="true">&#xe8f2;</i>Back to study mode</button>
+    </div>
+    <p class="when"><span class="s">Not released yet. It's coming to Android first, then iPhone, Windows and Mac.</span><span class="x">Coming to Android first.</span></p>
+  </div></div>
+</section>
+
+<section class="notes" id="notes"><div class="wrap">
+  <div class="head">
+    <h2><span class="s">One topic, written twice</span><span class="x">Same topic, fewer words</span></h2>
+    <p class="lede"><span class="s">The study note explains why something happens. The exam note keeps only what you need to recall. This one is on heart sounds.</span><span class="x">Tables, triggers and the facts that come up. Nothing else.</span></p>
+  </div>
+  <article class="sheet" aria-label="Sample note: heart sounds">
+    <header><h3>Heart sounds</h3><span class="tag s"><i class="f" aria-hidden="true">&#xe8f2;</i>Study notes</span><span class="tag x"><i class="f" aria-hidden="true">&#xe2de;</i>Exam notes</span></header>
+    <svg class="strip" id="strip" role="img" aria-label="An ECG above the heart sounds. S4 falls just before S1, S1 follows the QRS, S2 falls at the end of the T wave, and S3 comes shortly after S2."></svg>
+    <div class="cols s">
+      <div><h4>S1 and S2: normal sounds</h4>
+      <p><b>S1</b> is closure of the <b>mitral and tricuspid</b> valves at the start of ventricular systole. It is loudest at the apex.</p>
+      <p><b>S2</b> is closure of the <b>aortic and pulmonary</b> valves at the start of diastole. On inspiration, more blood returns to the right heart and delays pulmonary valve closure, so the two parts separate.</p></div>
+      <div><h4>S3 and S4: added sounds</h4>
+      <p><b>S3</b> happens in early diastole, during rapid ventricular filling. It can be normal in children, young adults and pregnancy, but in older adults it suggests heart failure or volume overload.</p>
+      <p><b>S4</b> happens in late diastole, as the atria contract against a stiff ventricle. It is absent in atrial fibrillation, because there is no effective atrial contraction.</p></div>
+    </div>
+    <div class="x tab"><table>
+      <thead><tr><th></th><th>Cause</th><th>Key fact</th></tr></thead>
+      <tbody>
+        <tr><th>S1</th><td>Mitral and tricuspid close</td><td>Loudest at the apex</td></tr>
+        <tr><th>S2</th><td>Aortic and pulmonary close</td><td>Splits on inspiration</td></tr>
+        <tr><th>S3</th><td>Rapid ventricular filling</td><td>Normal when young or pregnant; older adults, think heart failure</td></tr>
+        <tr><th>S4</th><td>Atria contract into a stiff ventricle</td><td>Absent in atrial fibrillation</td></tr>
+      </tbody></table></div>
+  </article>
+</div></section>
+
+<section class="subjects" id="subjects"><div class="wrap">
+  <h2><span class="s">Eleven subjects, from anatomy to surgery</span><span class="x">Eleven subjects</span></h2>
+  <p class="lede"><span class="s">Anatomy and physiology have the first notes, and the other subjects are laid out and waiting for theirs. Videos sit beside the notes, starting with the liver in 3D.</span><span class="x">Anatomy and physiology come first.</span></p>
+  <ul class="index">
+    <li><i class="i" aria-hidden="true">&#xecfe;</i><b>Anatomy</b><span>Gross anatomy, histology, embryology, neuroanatomy</span></li>
+    <li><i class="i" aria-hidden="true">&#xe2ac;</i><b>Physiology</b><span>Introductory, blood, gastrointestinal, cardiovascular, respiratory, renal, neurophysiology</span></li>
+    <li><i class="i" aria-hidden="true">&#xe79e;</i><b>Biochemistry</b><span>Chemistry, metabolism</span></li>
+    <li><i class="i" aria-hidden="true">&#xec7a;</i><b>Pathology</b><span>Chemical pathology, microbiology, anatomical pathology, haematology</span></li>
+    <li><i class="i" aria-hidden="true">&#xe700;</i><b>Pharmacology</b><span>How drugs work, their uses and side effects</span></li>
+    <li><i class="i" aria-hidden="true">&#xe6e0;</i><b>Obstetrics and gynaecology</b><span>Pregnancy, childbirth and women's health</span></li>
+    <li><i class="i" aria-hidden="true">&#xe774;</i><b>Paediatrics</b><span>Growth, illness and care from birth to adolescence</span></li>
+    <li><i class="i" aria-hidden="true">&#xe68e;</i><b>Community medicine</b><span>Public health, epidemiology and prevention</span></li>
+    <li><i class="i" aria-hidden="true">&#xe2c4;</i><b>Family medicine</b><span>First-contact and continuing care for all ages</span></li>
+    <li><i class="i" aria-hidden="true">&#xe7ea;</i><b>Internal medicine</b><span>Diagnosing and treating disease in adults</span></li>
+    <li><i class="i" aria-hidden="true">&#xe0b2;</i><b>Surgery</b><span>Surgical conditions, operations and patient care</span></li>
+  </ul>
+</div></section>
+
+<section class="ask" id="assistant"><div class="wrap">
+  <h2><span class="s">Say "Hey TARIVA" and ask</span><span class="x">Ask it out loud</span></h2>
+  <p class="lede"><span class="s">TARIVA listens on every page while the app is open, unless you tell it not to, and that listening stays on your phone. It answers from the app's own notes and passes each request to one of three helpers. Pick one to see what comes back.</span><span class="x">Three helpers. Pick a request.</span></p>
+  <div class="try">
+    <div class="say" role="tablist" aria-label="Things to ask" aria-orientation="vertical">
+      <button type="button" role="tab" id="t1" aria-controls="o1" aria-selected="true" style="--c:#ffc14d"><i></i><b>"What sets stroke volume?"</b><small>Lumen answers from the notes</small></button>
+      <button type="button" role="tab" id="t2" aria-controls="o2" aria-selected="false" tabindex="-1" style="--c:#b79cff"><i></i><b>"Open the liver video"</b><small>Pilot opens notes, videos and settings</small></button>
+      <button type="button" role="tab" id="t3" aria-controls="o3" aria-selected="false" tabindex="-1" style="--c:#5fe3a8"><i></i><b>"Highlight the cause of S1"</b><small>Quill marks and bookmarks your notes</small></button>
+    </div>
+    <div>
+      <div class="out" role="tabpanel" id="o1" aria-labelledby="t1" style="--c:#ffc14d">
+        <p class="big s">Three things. Preload is how much filling stretches the ventricle, and more stretch gives a stronger beat, up to a point. Afterload is the resistance it pumps against, so a higher afterload lowers stroke volume. Contractility is how strongly it squeezes at a given preload.</p>
+        <p class="big x">Preload up, stroke volume up. Afterload up, stroke volume down. Contractility up, stroke volume up.</p>
+        <p class="src">From the note on cardiac output</p>
       </div>
-      <div class="card">
-        <h3>An assistant that sticks to the notes</h3>
-        <p>Ask a question and get an answer drawn only from TARIVA MED notes, with the notes it used.</p>
+      <div class="out" role="tabpanel" id="o2" aria-labelledby="t2" style="--c:#b79cff" hidden>
+        <img src="img/liver.webp" width="1280" height="720" alt="Cover of the TARIVA MED video on liver anatomy in 3D">
+        <p class="src">Anatomy of the liver, 3 minutes 31 seconds</p>
       </div>
-      <div class="card">
-        <h3>Just say "Hey TARIVA"</h3>
-        <p>Talk to the assistant hands-free: ask questions, open notes, highlight key points or change settings.</p>
-      </div>
-      <div class="card">
-        <h3>Your own highlights</h3>
-        <p>Highlight the parts that matter to you, bookmark notes and save useful answers.</p>
+      <div class="out" role="tabpanel" id="o3" aria-labelledby="t3" style="--c:#5fe3a8" hidden>
+        <p class="big">S1 is <mark>closure of the mitral and tricuspid valves</mark> at the start of ventricular systole. Loudest at the apex.</p>
+        <p class="src">Saved in the note on heart sounds, for you only</p>
       </div>
     </div>
+  </div>
+</div></section>
 
-    <h2>Plans</h2>
-    <p>Reading the notes is free, with a few AI credits to try the assistant. Premium (monthly or yearly) adds more AI credits, colour themes, fonts and sepia mode. Extra AI credits can also be bought.</p>
+<section class="plans" id="plans"><div class="wrap">
+  <h2><span class="s">Reading the study notes is free</span><span class="x">Exam mode is Premium</span></h2>
+  <p class="lede"><span class="s">Premium adds exam mode and more time with the assistant, monthly or yearly. Prices will be set before the app is released.</span><span class="x">Study notes are free. Prices come before release.</span></p>
+  <table>
+    <thead><tr><th><span hidden>Feature</span></th><th>Free</th><th class="p">Premium</th></tr></thead>
+    <tbody>
+      <tr><th>Study notes and videos</th><td><i class="i" role="img" aria-label="Included">&#xe182;</i></td><td class="p"><i class="i" role="img" aria-label="Included">&#xe182;</i></td></tr>
+      <tr><th>Highlights and bookmarks</th><td><i class="i" role="img" aria-label="Included">&#xe182;</i></td><td class="p"><i class="i" role="img" aria-label="Included">&#xe182;</i></td></tr>
+      <tr><th>Assistant answers</th><td>A few credits</td><td class="p">More credits</td></tr>
+      <tr><th>Exam mode</th><td class="no">Not included</td><td class="p"><i class="i" role="img" aria-label="Included">&#xe182;</i></td></tr>
+      <tr><th>Colour themes, fonts and sepia</th><td class="no">Not included</td><td class="p"><i class="i" role="img" aria-label="Included">&#xe182;</i></td></tr>
+    </tbody>
+  </table>
+</div></section>
 
-    <h2>Contact</h2>
-    <p>Questions or support: <a href="mailto:fptariah03@gmail.com">fptariah03@gmail.com</a></p>
-  </main>
-  <footer>
-    <a href="privacy.html">Privacy policy</a>
-    <a href="terms.html">Terms of service</a>
-    <span>© 2026 TARIVA MED</span>
-  </footer>
+<section class="end" id="contact"><div class="wrap">
+  <div class="txt">
+    <h2><span class="s">Want to know when it's out?</span><span class="x">Hear when it's out</span></h2>
+    <p class="s">Send an email with your school and year, and we'll write back when TARIVA MED is ready to download.</p>
+    <a class="btn" href="mailto:fptariah03@gmail.com?subject=Tell%20me%20when%20TARIVA%20MED%20is%20out">Email TARIVA MED</a>
+    <p class="mail">fptariah03@gmail.com</p>
+  </div>
+  <div class="phone"><img class="s" src="img/app-study.webp" width="640" height="1386" alt="The app's home screen in study mode, with its subjects" loading="lazy"><img class="x" src="img/app-exam.webp" width="640" height="1386" alt="An exam note on the rotator cuff muscles in the app" loading="lazy"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="https://tarivaholdings.com">tarivaholdings.com</a><span>© 2026 TARIVA MED</span>
+  <p>TARIVA MED is a study aid for students. It isn't medical advice and shouldn't be used to diagnose or treat anyone.</p>
+</div></footer>
+<script src="site.js"></script>
 </body>
 </html>
