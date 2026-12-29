@@ -39,7 +39,7 @@ const metal=new T.MeshStandardMaterial({color:0x8fa3c4,metalness:1,roughness:.24
 const black=new T.MeshBasicMaterial({color:0x020306}),lens=new T.MeshPhysicalMaterial({color:0x050a16,roughness:.05,clearcoat:1});
 const shine=new T.MeshStandardMaterial({color:0,roughness:.1,metalness:0,envMapIntensity:1.5,transparent:true,blending:T.AdditiveBlending,depthWrite:false});
 const load=new T.TextureLoader(),maxA=Math.min(8,gl.capabilities.getMaxAnisotropy());
-const pic=u=>{const t=load.load(u,()=>draw(true));t.colorSpace=T.SRGBColorSpace;t.anisotropy=maxA;t.minFilter=T.LinearMipmapLinearFilter;return t};
+const pic=u=>{const t=load.load(u,()=>draw(true));t.colorSpace=T.SRGBColorSpace;t.anisotropy=maxA;t.minFilter=innerWidth<innerHeight&&T.LinearMipmapNearestFilter||T.LinearMipmapLinearFilter;return t};
 const logo=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.strokeStyle=g.fillStyle='#b9d6ff';g.translate(128,128);g.save();g.rotate(-.42);g.lineWidth=7;g.beginPath();g.ellipse(0,0,104,40,0,0,7);g.stroke();g.restore();g.fillRect(-60,-64,120,30);g.fillRect(-15,-50,30,118);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t})();
 
 function device(w,h,d,r,rim,tex){                       // w,h: the lit screen
@@ -105,17 +105,21 @@ const wide=[
   {A:[-5,-.4,-2,0,1,0,.9],B:[7,0,-2,0,-1,0,.9],T:[1.52,.02,.3,.03,-.3,0,1],h:[0,.2,.5],mood:0,a:'note'},
   {A:[1.5,-.84,.5,-1.08,0,.34,1],B:off(6),T:[7,.4,-3,0,-1,0,.9],h:[1,.96,1.16],mood:0}];
 const tall=[
-  {A:[-.27,.62,.6,-.06,.36,.02,.55],B:off(4),T:[.48,.9,-1.6,.03,-.36,0,.6],h:[1,.42,.76],mood:0},
-  {A:[-.4,.62,.4,-.04,.32,.02,.66],B:[.42,.56,0,-.04,-.32,-.02,.66],T:[4,.6,-2,0,-1.2,0,.6],h:[0,.2,.5],mood:.55,a:'note'},
-  {A:[-3,.4,-2,0,1,0,.6],B:[4,.5,-2,0,-1,0,.6],T:[0,.66,.2,.04,-.2,0,.585],h:[0,.2,.5],mood:0,a:'note'},
-  {A:[0,.1,.4,-1.08,0,.3,.7],B:off(4),T:[4,.6,-3,0,-1,0,.6],h:[1,.96,1.16],mood:0}];
+  {A:[-.34,.66,.6,-.05,.32,.02,.66],B:off(4),T:[.66,.94,-1.7,.03,-.34,0,.78],h:[1,.42,.76],mood:0},
+  {A:[-.47,.56,.4,-.03,-.16,.015,.75],B:[.48,.5,.1,-.03,-.2,-.015,.79],T:[2.5,.6,-2,0,-1.2,0,.6],h:[0,.2,.5],mood:.55,a:'note'},
+  {A:[-2,.4,-2,0,1,0,.6],B:[2.2,.5,-2,0,-1,0,.6],T:[0,.56,.2,.04,-.16,0,.655],h:[0,.2,.5],mood:0,a:'note'},
+  {A:[0,-.04,.4,-1.08,0,.3,.78],B:off(4),T:[4,.6,-3,0,-1,0,.6],h:[1,.96,1.16],mood:0}];
 let poses=wide,w=0,h=0,seen=true,first=true,px=0,py=0,mx=0,my=0,last=0,pos=0;
 const put=(o,a,b,t,i,q)=>{const v=a.map((n,k)=>lerp(n,b[k],t)),f=i*.012;o.position.set(v[0],v[1]+Math.sin(q*.0009+i*2)*.022,v[2]);o.rotation.set(v[3]+my*.1+Math.sin(q*.0006+i)*f,v[4]+mx*.16+Math.cos(q*.0005+i)*f,v[5]);o.scale.setScalar(v[6]);o.visible=Math.abs(v[0])<(poses===tall?2.6:4.9)};
 const blue=raw(0x1b56d8),ember=raw(0xa84a18);
 
+
+// On phones the captions share one spot and fade from one to the next
+const caps=[...document.querySelectorAll('.step')];
+const captions=p=>{const on=getComputedStyle(caps[0]).position==='sticky';caps.forEach((c,k)=>{const o=on?clamp((.5-Math.abs(p-k))/.13,0,1):1;c.style.opacity=on?o:'';c.style.visibility=on&&!o?'hidden':'';c.firstElementChild.style.transform=on?`translateY(${((k-p)*26).toFixed(1)}px)`:''})};
 function size(){
-  w=cv.clientWidth;h=cv.clientHeight;const d=Math.min(devicePixelRatio||1,w<700?2:1.75);gl.setPixelRatio(d);gl.setSize(w,h,false);
-  cam.aspect=w/h;const narrow=w/h<1;poses=narrow?tall:wide;
+  w=cv.clientWidth;h=cv.clientHeight;const d=Math.min(devicePixelRatio||1,w<700?3:1.75);gl.setPixelRatio(d);gl.setSize(w,h,false);
+  cam.aspect=w/h;const narrow=w/h<1;poses=narrow?tall:wide;shine.envMapIntensity=narrow?.7:1.5;
   cam.position.z=narrow?8*Math.max(1,.47/(w/h)):8*Math.max(1,1.62/(w/h));cam.updateProjectionMatrix();
   back.material.uniforms.p.value=narrow?[.5,.66]:[.68,.5];back.material.uniforms.r.value=narrow?.8:w/h;
   for(const o of[outer,inner,...crew.map(c=>c.children[1])])o.material.uniforms.k.value=d*h/800*(narrow?.8:1);
@@ -123,6 +127,7 @@ function size(){
 function draw(force,t=last){
   if(!w||(!seen&&!force))return;
   const box=stage.getBoundingClientRect(),max=poses.length-1,want=clamp(-box.top/(box.height-innerHeight),0,1)*max;
+  captions(want);
   pos=still.matches||first?want:lerp(pos,want,.14);first=false;px+=(mx-px)*.06;
   const i=Math.min(max-1,Math.floor(pos)),e=smooth(clamp((pos-i-.18)/.64,0,1)),a=poses[i],b=poses[i+1],q=still.matches?0:t;
   put(A,a.A,b.A,e,1,q);put(B,a.B,b.B,e,2,q);put(tab,a.T,b.T,e,3,q);
