@@ -30,7 +30,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .logo img{width:40px;height:40px}.mark3d{--s:42px;width:var(--s);height:var(--s);flex:none;background:url(img/mark-3d-strip.webp) 0 0/calc(var(--s)*52) var(--s) no-repeat;animation:turn 6.5s steps(52) infinite}@keyframes turn{to{background-position:calc(var(--s)*-52) 0}}.logo b{color:var(--sky);font-weight:700}
 .top nav{display:flex;gap:28px;margin-left:auto;font-size:15.5px}
 .top nav a{color:#c3d1e8;text-decoration:none;padding:12px 0}.top nav a:hover{color:#fff}
-.top .btn{min-height:42px;padding:0 18px;font-size:15.5px;border-radius:10px}
 /* Sound button: only there while the talk plays */
 .hush{display:none;place-items:center;flex:none;width:44px;height:44px;margin-right:-14px;padding:0;border:0;border-radius:10px;background:none;color:#fff;cursor:pointer}.hush.on{display:grid}.hush:hover{background:rgba(255,255,255,.12)}.hush svg{width:21px;height:21px}
 
@@ -134,7 +133,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #1a2843;padding-top:20px;margin:
 .legal p{margin-top:12px}.legal ul{padding-left:1.2em;margin:10px 0}.legal li{margin:7px 0}.legal a{color:var(--blue);overflow-wrap:anywhere}
 
 @media(max-width:900px){
-  .top nav{display:none}.top .btn{margin-left:auto}.hush{margin:0 -16px 0 auto}.hush.on+.btn{margin-left:0}
+  .top nav{display:none}.hush{margin:0 -12px 0 auto}
   .about .wrap,.try,.tube .wrap,.plans,.faq .wrap,.cols{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-aspect-ratio:1/1){
@@ -147,7 +146,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #1a2843;padding-top:20px;margin:
 }
 @media(max-width:560px){
   body{font-size:16px;line-height:1.55}.band{padding-block:60px}h2{font-size:27px;line-height:1.14}h3{font-size:19px}.lede{font-size:16px;margin-top:12px}
-  .top .wrap{height:62px}.stage{margin-top:-62px}.logo{font-size:12px;letter-spacing:.14em}.logo img{width:36px;height:36px}.mark3d{--s:35px}.top .btn{min-height:40px;padding:0 14px;font-size:14.5px}
+  .top .wrap{height:62px}.stage{margin-top:-62px}.logo{font-size:12px;letter-spacing:.14em}.logo img{width:36px;height:36px}.mark3d{--s:35px}
   .step h1{font-size:clamp(28px,8.3vw,34px)}.step h2{font-size:clamp(25px,7.2vw,30px)}.step p{font-size:16px;line-height:1.5}.step .small{font-size:14px;margin-top:10px}
   .btn{min-height:48px;padding:0 20px;font-size:16px}.step .act{gap:4px 20px;margin-top:16px}.step .act .btn{flex:0 1 auto}.link{font-size:15.5px}
   .about .wrap{gap:18px}.about .say2{font-size:18.5px;line-height:1.45}.about .say2+p{margin-top:14px}.subj{gap:8px;margin-top:14px;padding-top:24px}.subj li{font-size:14.5px;gap:7px;padding:7px 12px 7px 9px}.subj .i{font-size:18px}
