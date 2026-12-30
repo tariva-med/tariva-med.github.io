@@ -1,7 +1,7 @@
 @font-face{font-family:"Red Hat Display";font-weight:300 900;src:url(fonts/red-hat-display-latin-wght-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Red Hat Text";font-weight:300 700;src:url(fonts/red-hat-text-latin-wght-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Logo;font-weight:700;src:url(fonts/lato-logo.woff2) format("woff2")}
-@font-face{font-family:Icons;src:url(fonts/icons.woff2) format("woff2")}
+@font-face{font-family:Icons;src:url(fonts/icons.woff2?v=2) format("woff2")}
 @font-face{font-family:IconsFill;src:url(fonts/icons-fill.woff2) format("woff2")}
 :root{color-scheme:light;--ink:#0a1730;--mute:#4b5a75;--line:#dbe3f0;--blue:#1650e6;--deep:#050b18;--sky:#7fbcff;--ember:#b14a10;--pad:clamp(20px,5vw,56px);--head:"Red Hat Display",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
@@ -53,6 +53,27 @@ button{font:inherit;color:inherit;cursor:pointer}
 .subj{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:30px 0 0;border-top:1px solid var(--line);list-style:none}
 .subj li{display:flex;gap:9px;align-items:center;padding:9px 16px 9px 12px;border-radius:10px;background:#edf3ff;font-weight:500;font-size:16px}
 .subj .i{font-size:21px;color:var(--blue)}
+
+.groups{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:28px 48px;margin-top:28px;padding-top:32px;border-top:1px solid var(--line)}
+.groups>div:last-child{max-width:560px}.groups h3{font-size:18px}.groups .subj{margin:14px 0 0;padding:0;border:0}
+
+/* Topic library */
+.lib{background:#edf3ff}
+.lib .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px clamp(40px,7vw,96px);align-items:center}
+.shot{margin:0;padding:9px;border-radius:46px;background:#0a1222;box-shadow:inset 0 0 0 1.5px #3a4d74,0 34px 60px -30px rgba(10,30,90,.55)}.shot img{width:100%;height:auto;border-radius:38px}
+.lib .q{margin-top:34px;font-size:20px}
+.goals{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.goals button{display:flex;align-items:center;gap:9px;min-height:50px;padding:0 18px;border:1.5px solid #c3d2ee;border-radius:14px;background:#fff;font-weight:600;transition:background .2s,border-color .2s,color .2s}
+.goals .i{font-size:22px;color:var(--blue)}.goals button:hover{border-color:var(--blue)}
+.goals button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.goals button[aria-pressed=true] .i{color:#fff}
+.why{margin-top:14px;color:var(--mute);max-width:36em;min-height:3.2em}
+.lib .k{margin-top:22px;font-size:18px}
+.ways{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.ways li{display:grid;grid-template-columns:26px 1fr;gap:0 12px;align-items:center;padding:13px 16px;border-radius:14px}
+.ways .i{font-size:24px;color:var(--blue);grid-row:span 2;align-self:center}.ways b{font-weight:600}.ways span{grid-column:2;font-size:15px;line-height:1.4;color:var(--mute)}
+.now{grid-template-columns:repeat(3,1fr)}.now li{background:#fff}.now .i{grid-row:auto}
+.next{grid-template-columns:repeat(2,1fr)}.next li{box-shadow:inset 0 0 0 1.5px #c9d7f1;align-content:center}.next li:last-child:nth-child(odd){grid-column:1/-1}
+.first{margin-top:20px;font-size:15.5px;color:var(--mute)}
 
 /* Sample note */
 /* the app's own mode colours (mode_screen.dart, theme.dart): change them there first */
@@ -107,7 +128,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .plan h3{font-size:22px}.plan .cost{font:650 clamp(30px,3.2vw,42px)/1.1 var(--head);letter-spacing:-.025em;margin-top:14px}
 .plan .note{color:var(--mute);margin-top:8px}.pro .note{color:#a9bad7}
 .plan ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:13px}
-.plan li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start}.plan li .i{font-size:21px;margin-top:3px;color:var(--blue)}.pro li .i{color:var(--sky)}
+.plan li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start}.plan li .i{font-size:21px;margin-top:3px;color:var(--blue)}.pro li .i{color:var(--sky)}.plan .later{color:var(--mute)}.pro .later{color:#a9bad7}.plan .later .i,.pro .later .i{color:inherit}
 .plan .btn{margin-top:30px}.pricing .foot{margin-top:24px;color:var(--mute);max-width:46em}
 
 /* Questions */
@@ -136,6 +157,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #1a2843;padding-top:20px;margin:
 
 @media(max-width:900px){
   .top nav{display:none}.hush{margin:0 -12px 0 auto}
+  .groups{grid-template-columns:minmax(0,1fr)}.lib .wrap{grid-template-columns:minmax(0,1fr)}.shot{width:min(290px,78%);margin:auto;order:2}
   .about .wrap,.try,.tube .wrap,.plans,.faq .wrap,.cols{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-aspect-ratio:1/1){
@@ -152,6 +174,8 @@ footer .c{grid-column:1/-1;border-top:1px solid #1a2843;padding-top:20px;margin:
   .step h1{font-size:clamp(28px,8.3vw,34px)}.step h2{font-size:clamp(25px,7.2vw,30px)}.step p{font-size:16px;line-height:1.5}.step .small{font-size:14px;margin-top:10px}
   .btn{min-height:48px;padding:0 20px;font-size:16px}.step .act{gap:4px 20px;margin-top:16px}.step .act .btn{flex:0 1 auto}.link{font-size:15.5px}
   .about .wrap{gap:18px}.about .say2{font-size:18.5px;line-height:1.45}.about .say2+p{margin-top:14px}.subj{gap:8px;margin-top:14px;padding-top:24px}.subj li{font-size:14.5px;gap:7px;padding:7px 12px 7px 9px}.subj .i{font-size:18px}
+  .groups{margin-top:10px;padding-top:24px;gap:22px}.groups h3{font-size:16.5px}.groups .subj{margin-top:10px}
+  .lib .q{margin-top:26px;font-size:18px}.goals{gap:8px}.goals button{min-height:48px;padding:0 14px;font-size:15.5px}.goals button:first-child{width:100%}.goals button+button{flex:1}.lib .k{font-size:16.5px}.now{gap:8px}.now li{grid-template-columns:1fr;justify-items:center;gap:6px;padding:14px 6px;text-align:center;font-size:15px}.next{gap:8px}.next li{padding:13px 12px;gap:0 10px;font-size:15px}.next .i{grid-row:auto}.next span{display:none}
   .modes{width:100%}.modes button{flex:1;justify-content:center;font-size:15px;min-height:44px}.sheet{margin:24px -6px 0;padding:22px 20px}.cols{font-size:15.5px;line-height:1.56}.cols h4{font-size:16.5px}.sheet td,.sheet th{padding-right:10px;font-size:14.5px}.sheet tbody th{width:2.6em}
   .try{margin-top:26px;gap:14px}.say{gap:8px}.say button{padding:14px 16px;border-radius:14px}.say b{font-size:16.5px}.say small{font-size:14px}.out{min-height:0;padding:22px 20px;border-radius:16px}.out p{font-size:16px;line-height:1.55}
   .tube .wrap{gap:24px}.tube ul{margin-top:18px}.plans{margin-top:28px;gap:14px}.plan{padding:22px 20px;border-radius:18px}.plan.pro{padding-block:26px}.plan h3{font-size:19px}.plan .cost{font-size:27px;margin-top:8px}.plan ul{margin-top:18px;gap:10px}.plan li{font-size:15.5px}.plan .btn{margin-top:22px;width:100%}.pricing .foot{font-size:14.5px}

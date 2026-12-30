@@ -38,4 +38,15 @@ const say=()=>hold.textContent=reel.paused?'Play':'Pause';
 hold.addEventListener('click',()=>{held=!reel.paused;held?reel.pause():reel.play().catch(()=>{})});
 reel.addEventListener('play',say);reel.addEventListener('pause',say);say();
 const watch=new IntersectionObserver(([e])=>{if(e.isIntersecting&&!held)reel.play().catch(()=>{});else reel.pause()},{threshold:.35});watch.observe(reel);
+
+// ---- The goal chooser reorders what comes first, as the app does (StudyFormat.hubs)
+const next=document.getElementById('next'),why=document.getElementById('why'),goals=document.querySelectorAll('[data-goal]');
+const order={school:['cards','bank','osce','sounds','three','vr','audio'],usmle:['bank','cards','sounds','three','vr','osce','audio']};
+const reason={school:'The app opens on subjects and puts flashcards first. You can still open everything else.',usmle:'The app opens on body systems and puts the question bank first. You can still open everything else.',both:'The app opens on subjects, with everything for both exams.'};
+goals.forEach(b=>b.addEventListener('click',()=>{
+  const g=b.dataset.goal,items=[...next.children],was=new Map(items.map(e=>[e,e.getBoundingClientRect()]));
+  goals.forEach(x=>x.setAttribute('aria-pressed',x===b));why.textContent=reason[g];
+  (order[g]||order.school).forEach(w=>next.append(next.querySelector(`[data-w=${w}]`)));
+  if(!still)items.forEach(e=>{const a=was.get(e),z=e.getBoundingClientRect(),x=a.left-z.left,y=a.top-z.top;if(x||y)e.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})});
+}));
 }

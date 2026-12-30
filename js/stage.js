@@ -61,7 +61,7 @@ function phone(tex){
   for(const y of[.13,-.13]){const l=new T.Mesh(new T.CylinderGeometry(.095,.095,.05,32),metal),k=new T.Mesh(new T.CylinderGeometry(.075,.075,.054,32),lens);for(const c of[l,k]){c.rotation.x=Math.PI/2;c.position.set(W/2-.24,H/2-.35+y,-d/2-.032);g.add(c)}}
   return g;
 }
-const tex={assistant:pic('img/screen-assistant.webp'),note:pic('img/screen-note.webp'),exam:pic('img/screen-exam.webp'),home:pic('img/screen-home.webp')};
+const tex={assistant:pic('img/screen-assistant.webp'),note:pic('img/screen-note.webp'),exam:pic('img/screen-exam.webp'),home:pic('img/screen-home.webp?v=2')};
 const A=phone(tex.assistant),B=phone(tex.exam);
 
 // The tablet plays a silent loop of the liver video

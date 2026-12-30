@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TARIVA MED</title>
-<meta name="claude:search" content="Home page for TARIVA MED, a study app for medical students. A 3D phone and tablet show the app as you scroll, with a hologram of its voice assistant. Below are a sample note, assistant examples, the YouTube channel, pricing and common questions.">
+<meta name="claude:search" content="Home page for TARIVA MED, a study app for medical students. A 3D phone and tablet show the app as you scroll, with a hologram of its voice assistant. Below are a sample note, the goal chooser and topic library, assistant examples, the YouTube channel, pricing and common questions.">
 <meta name="description" content="TARIVA MED is the study app for medical students: clear notes, short exam notes, 3D anatomy videos and an assistant you can talk to.">
 <link rel="canonical" href="https://med.tarivaholdings.com/">
 <meta property="og:type" content="website">
@@ -16,14 +16,14 @@
 <meta name="theme-color" content="#050b18">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <link rel="modulepreload" href="js/three.min.js">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="logo" href="#main" aria-label="TARIVA MED home"><i class="mark3d" aria-hidden="true"></i><span>TARIVA <b>MED</b></span></a>
-  <nav aria-label="Main"><a href="#about">About</a><a href="#notes">Notes</a><a href="#assistant">Assistant</a><a href="#youtube">YouTube</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#library">Library</a><a href="#notes">Notes</a><a href="#assistant">Assistant</a><a href="#youtube">YouTube</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
 </div></header>
 <script src="js/talk.js?v=3"></script>
 
@@ -56,11 +56,41 @@
   <h2>About TARIVA MED</h2>
   <div>
     <p class="say2">Slides in one place, textbooks in another, videos somewhere else. TARIVA MED brings a topic together, so you can read it, watch it and ask about it in one app.</p>
-    <p>It's made by TARIVA LTD for medical students. The library is laid out for eleven subjects, from anatomy to surgery. Anatomy and physiology have the first notes, and the rest are on the way.</p>
+    <p>It's made by TARIVA LTD for medical students. The library is laid out for twelve subjects, from anatomy to family medicine. Anatomy and physiology have the first notes, and the rest are on the way.</p>
   </div>
-  <ul class="subj" aria-label="Subjects">
-    <li><i class="i" aria-hidden="true">&#xecfe;</i>Anatomy</li><li><i class="i" aria-hidden="true">&#xe2ac;</i>Physiology</li><li><i class="i" aria-hidden="true">&#xe79e;</i>Biochemistry</li><li><i class="i" aria-hidden="true">&#xec7a;</i>Pathology</li><li><i class="i" aria-hidden="true">&#xe700;</i>Pharmacology</li><li><i class="i" aria-hidden="true">&#xe6e0;</i>Obstetrics and gynaecology</li><li><i class="i" aria-hidden="true">&#xe774;</i>Paediatrics</li><li><i class="i" aria-hidden="true">&#xe68e;</i>Community medicine</li><li><i class="i" aria-hidden="true">&#xe2c4;</i>Family medicine</li><li><i class="i" aria-hidden="true">&#xe7ea;</i>Internal medicine</li><li><i class="i" aria-hidden="true">&#xe0b2;</i>Surgery</li>
-  </ul>
+  <div class="groups">
+    <div><h3>Preclinical</h3><ul class="subj"><li><i class="i" aria-hidden="true">&#xecfe;</i>Anatomy</li><li><i class="i" aria-hidden="true">&#xe2ac;</i>Physiology</li><li><i class="i" aria-hidden="true">&#xe79e;</i>Biochemistry</li></ul></div>
+    <div><h3>Paraclinical</h3><ul class="subj"><li><i class="i" aria-hidden="true">&#xec7a;</i>Pathology</li><li><i class="i" aria-hidden="true">&#xe700;</i>Pharmacology</li><li><i class="i" aria-hidden="true">&#xe68e;</i>Community medicine</li></ul></div>
+    <div><h3>Clinical</h3><ul class="subj"><li><i class="i" aria-hidden="true">&#xe7ea;</i>Internal medicine</li><li><i class="i" aria-hidden="true">&#xe0b2;</i>Surgery</li><li><i class="i" aria-hidden="true">&#xe774;</i>Paediatrics</li><li><i class="i" aria-hidden="true">&#xe6e0;</i>Obstetrics and gynaecology</li><li><i class="i" aria-hidden="true">&#xe7d4;</i>Psychiatry</li><li><i class="i" aria-hidden="true">&#xe2c4;</i>Family medicine</li></ul></div>
+  </div>
+</div></section>
+
+<section class="lib band" id="library"><div class="wrap">
+  <figure class="shot"><img src="img/screen-topic.webp" width="760" height="1707" loading="lazy" alt="The liver topic in the app: read it or watch it, with the exam note and more ways to learn below"></figure>
+  <div>
+    <h2>One topic, every way to learn it</h2>
+    <p class="lede">Open a topic and everything about it is on one page. Browse by subject, or by body system if your course runs that way.</p>
+    <h3 class="q" id="goalq">What are you preparing for?</h3>
+    <div class="goals" role="group" aria-labelledby="goalq">
+      <button type="button" data-goal="school" aria-pressed="true"><i class="i" aria-hidden="true">&#xe62c;</i>Medical school exams</button>
+      <button type="button" data-goal="usmle" aria-pressed="false"><i class="i" aria-hidden="true">&#xe622;</i>USMLE</button>
+      <button type="button" data-goal="both" aria-pressed="false"><i class="i" aria-hidden="true">&#xe47c;</i>Both</button>
+    </div>
+    <p class="why" id="why" aria-live="polite">The app opens on subjects and puts flashcards first. You can still open everything else.</p>
+    <h3 class="k">In the app now</h3>
+    <ul class="ways now"><li><i class="i" aria-hidden="true">&#xe23a;</i><b>Study note</b></li><li><i class="i" aria-hidden="true">&#xe2de;</i><b>Exam note</b></li><li><i class="i" aria-hidden="true">&#xe3d2;</i><b>Video</b></li></ul>
+    <h3 class="k">Coming next</h3>
+    <ul class="ways next" id="next">
+      <li data-w="cards"><i class="i" aria-hidden="true">&#xee50;</i><b>Flashcards</b><span>Each card comes back just before you would forget it</span></li>
+      <li data-w="bank"><i class="i" aria-hidden="true">&#xe742;</i><b>Question bank</b><span>Practise, or sit a timed test</span></li>
+      <li data-w="osce"><i class="i" aria-hidden="true">&#xe198;</i><b>OSCE stations</b><span>System examinations, history taking and more, with a checklist</span></li>
+      <li data-w="sounds"><i class="i" aria-hidden="true">&#xe802;</i><b>Clinical sounds</b><span>Heart and breath sounds, by listening point</span></li>
+      <li data-w="three"><i class="i" aria-hidden="true">&#xed0a;</i><b>3D anatomy</b><span>Turn a structure and take it apart</span></li>
+      <li data-w="vr"><i class="i" aria-hidden="true">&#xe7b8;</i><b>Virtual reality</b><span>An OSCE room, a classroom and an exam hall</span></li>
+      <li data-w="audio"><i class="i" aria-hidden="true">&#xe2a6;</i><b>Audio</b><span>Notes read aloud</span></li>
+    </ul>
+    <p class="first">The new library is in the Android app first. The web app gets it in a later update.</p>
+  </div>
 </div></section>
 
 <section class="notes band" id="notes"><div class="wrap">
@@ -134,9 +164,9 @@
   <p class="lede">Reading the study notes is free. Premium is for exam season, and for students who want TARIVA by their side every day.</p>
   <div class="plans">
     <div class="plan"><h3>Free</h3><p class="cost">₦0</p><p class="note">No card needed</p>
-      <ul><li><i class="i" aria-hidden="true">&#xe182;</i>All study notes and videos</li><li><i class="i" aria-hidden="true">&#xe182;</i>Highlights and bookmarks</li><li><i class="i" aria-hidden="true">&#xe182;</i>A few AI credits to try the assistant</li></ul></div>
+      <ul><li><i class="i" aria-hidden="true">&#xe182;</i>All study notes and videos</li><li><i class="i" aria-hidden="true">&#xe182;</i>Highlights and bookmarks</li><li><i class="i" aria-hidden="true">&#xe182;</i>A few AI credits to try the assistant</li><li class="later"><i class="i" aria-hidden="true">&#xed2c;</i>Coming next: flashcards</li></ul></div>
     <div class="plan pro"><h3>Premium</h3><p class="cost">Price announced at launch</p><p class="note">Pay monthly or yearly</p>
-      <ul><li><i class="i" aria-hidden="true">&#xe182;</i>Everything in Free</li><li><i class="i" aria-hidden="true">&#xe182;</i>Exam mode, with a short high-yield version of each note</li><li><i class="i" aria-hidden="true">&#xe182;</i>More AI credits every month</li><li><i class="i" aria-hidden="true">&#xe182;</i>Colour themes, fonts and sepia mode</li></ul>
+      <ul><li><i class="i" aria-hidden="true">&#xe182;</i>Everything in Free</li><li><i class="i" aria-hidden="true">&#xe182;</i>Exam mode, with a short high-yield version of each note</li><li><i class="i" aria-hidden="true">&#xe182;</i>More AI credits every month</li><li><i class="i" aria-hidden="true">&#xe182;</i>Colour themes, fonts and sepia mode</li><li class="later"><i class="i" aria-hidden="true">&#xed2c;</i>Coming next: the question bank, OSCE stations, clinical sounds, 3D anatomy, virtual reality and audio</li></ul>
       <a class="btn pale" href="#launch">Get launch news</a></div>
   </div>
   <p class="foot">An AI credit is used when TARIVA answers a question. Opening notes, playing videos and changing settings by voice are free. You'll be able to buy extra credits on either plan.</p>
@@ -148,6 +178,8 @@
     <details open><summary>Can I use it now?</summary><p>Yes, an early version runs in your browser: <a href="app/">open the web app</a> and create an account. Notes and videos are being added, and the assistant isn't open to everyone yet.</p></details>
     <details><summary>How do I get it on my iPhone?</summary><p>Open the web app in Safari, tap Share, then Add to Home Screen. It gets its own icon and opens full screen.</p></details>
     <details><summary>How do I install it on Android?</summary><p><a href="download/tariva-med.apk?v=51" download="TARIVA-MED.apk">Download the Android app</a> (<span class="apk-size">62 MB</span>) and open the file. It isn't on Google Play yet, so your phone will ask you to allow installs from your browser first. To update later, download it again and install it over the old one. Your account stays as it is.</p></details>
+    <details><summary>Is it for medical school exams or the USMLE?</summary><p>Both. The app asks what you're preparing for and puts the right things first, and you can change your answer in Settings. OSCE stations are for medical school exams only. TARIVA MED isn't connected to the USMLE or endorsed by it.</p></details>
+    <details><summary>Is the web app the same as the Android app?</summary><p>Your account, notes and videos are the same in both. New features reach the Android app first, so the web app doesn't have the new topic library yet.</p></details>
     <details><summary>Will there be other versions?</summary><p>Yes. Apps for iPhone, Windows and macOS come after this one. Until then, the web app works on all three.</p></details>
     <details><summary>Where do the assistant's answers come from?</summary><p>From TARIVA MED's own notes, and it shows you which note it used. It can still make mistakes, so check important points against the note and your course materials.</p></details>
     <details><summary>Is the app always listening to me?</summary><p>If you turn on "Hey TARIVA", your phone or browser listens for that phrase, and that listening stays on your device. You can switch it off at any time.</p></details>
@@ -164,11 +196,11 @@
 
 <footer><div class="wrap">
   <div><span class="logo"><img src="img/mark-3d-still.webp" alt="" width="40" height="40"><span>TARIVA <b>MED</b></span></span><p>A study aid for medical students, made by TARIVA LTD. Not medical advice.</p></div>
-  <nav aria-label="On this page"><a href="#about">About</a><a href="#notes">Notes</a><a href="#youtube">YouTube</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
+  <nav aria-label="On this page"><a href="#about">About</a><a href="#library">Library</a><a href="#notes">Notes</a><a href="#youtube">YouTube</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
   <nav aria-label="More"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="https://tarivaholdings.com">TARIVA Holdings</a><a href="mailto:med@tarivaholdings.com">Email us</a></nav>
   <p class="c">© 2026 TARIVA MED</p>
 </div></footer>
-<script src="js/site.js?v=2"></script>
-<script type="module" src="js/stage.js?v=3"></script>
+<script src="js/site.js?v=3"></script>
+<script type="module" src="js/stage.js?v=4"></script>
 </body>
 </html>
