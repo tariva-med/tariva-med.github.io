@@ -30,6 +30,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top nav{display:flex;gap:28px;margin-left:auto;font-size:15.5px}
 .top nav a{color:#c3d1e8;text-decoration:none;padding:12px 0}.top nav a:hover{color:#fff}
 .top .btn{min-height:42px;padding:0 18px;font-size:15.5px;border-radius:10px}
+/* Sound button: only there while the talk plays */
+.hush{display:none;place-items:center;flex:none;width:44px;height:44px;margin-right:-14px;padding:0;border:0;border-radius:10px;background:none;color:#fff;cursor:pointer}.hush.on{display:grid}.hush:hover{background:rgba(255,255,255,.12)}.hush svg{width:21px;height:21px}
 
 /* 3D stage */
 .stage{position:relative;background:var(--deep);color:#fff;margin-top:-66px}
@@ -131,7 +133,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #1a2843;padding-top:20px;margin:
 .legal p{margin-top:12px}.legal ul{padding-left:1.2em;margin:10px 0}.legal li{margin:7px 0}.legal a{color:var(--blue);overflow-wrap:anywhere}
 
 @media(max-width:900px){
-  .top nav{display:none}.top .btn{margin-left:auto}
+  .top nav{display:none}.top .btn{margin-left:auto}.hush{margin:0 -16px 0 auto}.hush.on+.btn{margin-left:0}
   .about .wrap,.try,.tube .wrap,.plans,.faq .wrap,.cols{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-aspect-ratio:1/1){
