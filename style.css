@@ -19,6 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 16px;z-index:20}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
 .btn:hover{background:#0d3fc0}
+.btn.line{background:rgba(120,165,255,.1);box-shadow:inset 0 0 0 1.5px rgba(160,195,255,.42)}.btn.line:hover{background:rgba(120,165,255,.24)}
 .btn.pale{background:#fff;color:var(--ink)}.btn.pale:hover{background:#d9e8ff}
 .link{display:inline-flex;align-items:center;min-height:48px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1.5px}
 
