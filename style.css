@@ -160,4 +160,4 @@ footer .c{grid-column:1/-1;border-top:1px solid #1a2843;padding-top:20px;margin:
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 /* the two ways in, side by side on a phone */
 .step .act:has(.line){gap:10px 14px}
-@media(max-width:560px){.step .act:has(.line){display:grid;grid-template-columns:1fr 1fr;gap:10px}.step .act:has(.line) .btn{padding:0 6px;font-size:clamp(14px,4vw,15.5px)}}
+@media(max-width:560px){.step .act:has(.line){display:grid;grid-template-columns:1fr 1.26fr;gap:10px}.step .act:has(.line) .btn{padding:0 6px;font-size:clamp(14px,4vw,15.5px)}}
