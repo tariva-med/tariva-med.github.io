@@ -1,7 +1,7 @@
 @font-face{font-family:"Red Hat Display";font-weight:300 900;src:url(fonts/red-hat-display-latin-wght-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Red Hat Text";font-weight:300 700;src:url(fonts/red-hat-text-latin-wght-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Logo;font-weight:700;src:url(fonts/lato-logo.woff2) format("woff2")}
-@font-face{font-family:Icons;src:url(fonts/icons.woff2?v=2) format("woff2")}
+@font-face{font-family:Icons;src:url(fonts/icons.woff2?v=3) format("woff2")}
 @font-face{font-family:IconsFill;src:url(fonts/icons-fill.woff2) format("woff2")}
 :root{color-scheme:light;--ink:#0a1730;--mute:#4b5a75;--line:#dbe3f0;--blue:#1650e6;--deep:#050b18;--sky:#7fbcff;--ember:#b14a10;--pad:clamp(20px,5vw,56px);--head:"Red Hat Display",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
@@ -129,6 +129,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .plan .note{color:var(--mute);margin-top:8px}.pro .note{color:#a9bad7}
 .plan ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:13px}
 .plan li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start}.plan li .i{font-size:21px;margin-top:3px;color:var(--blue)}.pro li .i{color:var(--sky)}.plan .later{color:var(--mute)}.pro .later{color:#a9bad7}.plan .later .i,.pro .later .i{color:inherit}
+.phead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:end}.picks{display:grid;gap:10px}
+.pick{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:14px;background:#d9e4fa}.pick button{min-height:44px;padding:0 16px;border:0;border-radius:11px;background:none;color:var(--mute);font-weight:600;font-size:15.5px;white-space:nowrap}.pick button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.plans.three{grid-template-columns:1fr 1.08fr 1.08fr;align-items:stretch}.three .plan.pro{padding:clamp(24px,3vw,40px)}.plan.plus{background:var(--blue);color:#fff}.plus .note,.plus .later{color:#d3e0ff!important}.plus li .i{color:#cfe0ff!important}.pricing .foot+.btn{margin-top:22px}
 .plan .btn{margin-top:30px}.pricing .foot{margin-top:24px;color:var(--mute);max-width:46em}
 
 /* Questions */
@@ -187,3 +190,4 @@ footer .c{grid-column:1/-1;border-top:1px solid #1a2843;padding-top:20px;margin:
 /* the two ways in, side by side on a phone */
 .step .act:has(.line){gap:10px 14px}
 @media(max-width:560px){.step .act:has(.line){display:grid;grid-template-columns:1fr 1.26fr;gap:10px}.step .act:has(.line) .btn{padding:0 6px;font-size:clamp(14px,4vw,15.5px)}}
+@media(max-width:900px){.phead{grid-template-columns:minmax(0,1fr)}.plans.three{grid-template-columns:minmax(0,1fr)}.pick button{padding:0 8px}}

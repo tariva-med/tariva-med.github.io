@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#050b18">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/red-hat-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <link rel="modulepreload" href="js/three.min.js">
 </head>
 <body>
@@ -78,7 +78,7 @@
     </div>
     <p class="why" id="why" aria-live="polite">The app opens on subjects and puts flashcards first. You can still open everything else.</p>
     <h3 class="k">In the app now</h3>
-    <ul class="ways now"><li><i class="i" aria-hidden="true">&#xe23a;</i><b>Study note</b></li><li><i class="i" aria-hidden="true">&#xe2de;</i><b>Exam note</b></li><li><i class="i" aria-hidden="true">&#xe3d2;</i><b>Video</b></li></ul>
+    <ul class="ways now"><li><i class="i" aria-hidden="true">&#xe23a;</i><b>Study note</b></li><li><i class="i" aria-hidden="true">&#xe2de;</i><b>Exam note</b></li><li><i class="i" aria-hidden="true">&#xe3d2;</i><b>Video</b></li><li><i class="i" aria-hidden="true">&#xe0e2;</i><b>Dictionary</b></li></ul>
     <h3 class="k">Coming next</h3>
     <ul class="ways next" id="next">
       <li data-w="cards"><i class="i" aria-hidden="true">&#xee50;</i><b>Flashcards</b><span>Each card comes back just before you would forget it</span></li>
@@ -160,16 +160,23 @@
 </div></section>
 
 <section class="pricing band" id="pricing"><div class="wrap">
-  <h2>Pricing</h2>
-  <p class="lede">Reading the study notes is free. Premium is for exam season, and for students who want TARIVA by their side every day.</p>
-  <div class="plans">
-    <div class="plan"><h3>Free</h3><p class="cost">₦0</p><p class="note">No card needed</p>
-      <ul><li><i class="i" aria-hidden="true">&#xe182;</i>All study notes and videos</li><li><i class="i" aria-hidden="true">&#xe182;</i>Highlights and bookmarks</li><li><i class="i" aria-hidden="true">&#xe182;</i>A few AI credits to try the assistant</li><li class="later"><i class="i" aria-hidden="true">&#xed2c;</i>Coming next: flashcards</li></ul></div>
-    <div class="plan pro"><h3>Premium</h3><p class="cost">Price announced at launch</p><p class="note">Pay monthly or yearly</p>
-      <ul><li><i class="i" aria-hidden="true">&#xe182;</i>Everything in Free</li><li><i class="i" aria-hidden="true">&#xe182;</i>Exam mode, with a short high-yield version of each note</li><li><i class="i" aria-hidden="true">&#xe182;</i>More AI credits every month</li><li><i class="i" aria-hidden="true">&#xe182;</i>Colour themes, fonts and sepia mode</li><li class="later"><i class="i" aria-hidden="true">&#xed2c;</i>Coming next: the question bank, OSCE stations, clinical sounds, 3D anatomy, virtual reality and audio</li></ul>
-      <a class="btn pale" href="#launch">Get launch news</a></div>
+  <div class="phead">
+    <div><h2>Pricing</h2><p class="lede">Learning from the notes is free. Pay only when you want more, for as long as you need it.</p></div>
+    <div class="picks">
+      <div class="pick" role="group" aria-label="How long"><button type="button" data-m="1" aria-pressed="false">1 month</button><button type="button" data-m="3" aria-pressed="true">3 months</button><button type="button" data-m="12" aria-pressed="false">1 year</button></div>
+      <div class="pick" role="group" aria-label="Currency"><button type="button" data-c="ngn" aria-pressed="true">₦ Naira</button><button type="button" data-c="gbp" aria-pressed="false">£ Pounds</button><button type="button" data-c="usd" aria-pressed="false">$ Dollars</button></div>
+    </div>
   </div>
-  <p class="foot">An AI credit is used when TARIVA answers a question. Opening notes, playing videos and changing settings by voice are free. You'll be able to buy extra credits on either plan.</p>
+  <div class="plans three" aria-live="polite">
+    <div class="plan"><h3>Free</h3><p class="cost" data-t="free">₦0</p><p class="note">No card needed</p>
+      <ul><li><i class="i" aria-hidden="true">&#xe182;</i>All full notes and videos</li><li><i class="i" aria-hidden="true">&#xe182;</i>Medical dictionary, 43,000 words, offline</li><li><i class="i" aria-hidden="true">&#xe182;</i>Highlights and bookmarks</li><li><i class="i" aria-hidden="true">&#xe182;</i>A few AI questions to try the assistant</li><li class="later"><i class="i" aria-hidden="true">&#xed2c;</i>Coming next: flashcards</li></ul></div>
+    <div class="plan plus"><h3>Plus</h3><p class="cost" data-t="plus">₦3,600</p><p class="note" data-n="plus">₦1,200 a month, for written exams</p>
+      <ul><li><i class="i" aria-hidden="true">&#xe182;</i>Everything in Free</li><li><i class="i" aria-hidden="true">&#xe182;</i>Exam mode, with a short high-yield version of each note</li><li><i class="i" aria-hidden="true">&#xe182;</i>More AI questions</li><li><i class="i" aria-hidden="true">&#xe182;</i>Colour themes, fonts and sepia mode</li><li class="later"><i class="i" aria-hidden="true">&#xed2c;</i>Coming next: the question bank, timed tests and audio</li></ul></div>
+    <div class="plan pro"><h3>Pro</h3><p class="cost" data-t="pro">₦7,500</p><p class="note" data-n="pro">₦2,500 a month, for the wards and the OSCE</p>
+      <ul><li><i class="i" aria-hidden="true">&#xe182;</i>Everything in Plus</li><li><i class="i" aria-hidden="true">&#xe182;</i>The most AI questions</li><li class="later"><i class="i" aria-hidden="true">&#xed2c;</i>Coming next: OSCE stations, clinical sounds, 3D anatomy and virtual reality</li></ul></div>
+  </div>
+  <p class="foot">Plus and Pro aren't on sale yet. You'll pay once for the time you choose, and nothing renews by itself. Opening notes, playing videos and changing settings by voice never use up your AI questions.</p>
+  <a class="btn" href="#launch">Get launch news</a>
 </div></section>
 
 <section class="faq band" id="questions"><div class="wrap">
@@ -184,6 +191,7 @@
     <details><summary>Where do the assistant's answers come from?</summary><p>From TARIVA MED's own notes, and it shows you which note it used. It can still make mistakes, so check important points against the note and your course materials.</p></details>
     <details><summary>Is the app always listening to me?</summary><p>If you turn on "Hey TARIVA", your phone or browser listens for that phrase, and that listening stays on your device. You can switch it off at any time.</p></details>
     <details><summary>Which subjects are ready?</summary><p>Anatomy and physiology have the first notes. The other subjects are set up in the app and will fill in over time.</p></details>
+    <details><summary>Where does the dictionary come from?</summary><p>From the U.S. National Cancer Institute and the U.S. National Library of Medicine, and every meaning names its source. Neither has reviewed or endorsed TARIVA MED. It works without internet, in the Android app first.</p></details>
     <details><summary>Can I use it to treat patients?</summary><p>No. It's a study aid for students, not medical advice. Follow your clinical teachers and current guidelines.</p></details>
   </div>
 </div></section>
@@ -200,7 +208,7 @@
   <nav aria-label="More"><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="https://tarivaholdings.com">TARIVA Holdings</a><a href="mailto:med@tarivaholdings.com">Email us</a></nav>
   <p class="c">© 2026 TARIVA MED</p>
 </div></footer>
-<script src="js/site.js?v=3"></script>
+<script src="js/site.js?v=4"></script>
 <script type="module" src="js/stage.js?v=4"></script>
 </body>
 </html>

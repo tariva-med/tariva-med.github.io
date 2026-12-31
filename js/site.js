@@ -49,4 +49,17 @@ goals.forEach(b=>b.addEventListener('click',()=>{
   (order[g]||order.school).forEach(w=>next.append(next.querySelector(`[data-w=${w}]`)));
   if(!still)items.forEach(e=>{const a=was.get(e),z=e.getBoundingClientRect(),x=a.left-z.left,y=a.top-z.top;if(x||y)e.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})});
 }));
+
+// ---- Prices, the same as public.plans in the app
+const cost={ngn:{plus:{1:1500,3:3600,12:10000},pro:{1:3000,3:7500,12:21000}},gbp:{plus:{1:3.99,3:9.99,12:22.99},pro:{1:7.99,3:19.99,12:42.99}},usd:{plus:{1:4.99,3:12.99,12:29.99},pro:{1:9.99,3:24.99,12:59.99}}};
+const sign={ngn:'₦',gbp:'£',usd:'$'},use={plus:'for written exams',pro:'for the wards and the OSCE'};
+const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'';let cur=zone==='Europe/London'?'gbp':zone.startsWith('Africa/')||!zone?'ngn':'usd',len=3;
+const cash=n=>sign[cur]+(cur==='ngn'?Math.round(n).toLocaleString('en'):n.toFixed(2));
+const bill=()=>{
+  document.querySelector('[data-t=free]').textContent=sign[cur]+'0';
+  for(const t of['plus','pro']){const n=cost[cur][t][len];document.querySelector(`[data-t=${t}]`).textContent=cash(n);document.querySelector(`[data-n=${t}]`).textContent=(len===1?'For a month, ':cash(n/len)+' a month, ')+use[t]}
+  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===len));document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
+};
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{len=+b.dataset.m;bill()}));
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{cur=b.dataset.c;bill()}));bill();
 }
