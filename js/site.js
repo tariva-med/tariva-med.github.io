@@ -41,7 +41,7 @@ const watch=new IntersectionObserver(([e])=>{if(e.isIntersecting&&!held)reel.pla
 
 // ---- The goal chooser reorders what comes first, as the app does (StudyFormat.hubs)
 const next=document.getElementById('next'),why=document.getElementById('why'),goals=document.querySelectorAll('[data-goal]');
-const order={school:['cards','bank','osce','sounds','three','vr','audio'],usmle:['bank','cards','sounds','three','vr','osce','audio']};
+const order={school:['cards','bank','osce','sounds','vr','audio'],usmle:['bank','cards','sounds','vr','osce','audio']};
 const reason={school:'The app opens on subjects and puts flashcards first. You can still open everything else.',usmle:'The app opens on body systems and puts the question bank first. You can still open everything else.',both:'The app opens on subjects, with everything for both exams.'};
 goals.forEach(b=>b.addEventListener('click',()=>{
   const g=b.dataset.goal,items=[...next.children],was=new Map(items.map(e=>[e,e.getBoundingClientRect()]));
