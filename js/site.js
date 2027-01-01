@@ -1,28 +1,31 @@
 {
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const notes=document.getElementById('notes'),modes=notes.querySelectorAll('[data-set]'),isExam=()=>notes.classList.contains('exam');
-modes.forEach(b=>b.addEventListener('click',()=>{notes.classList.toggle('exam',b.dataset.set==='exam');modes.forEach(m=>m.setAttribute('aria-pressed',m===b));strip()}));
+const notes=document.getElementById('notes'),modes=notes.querySelectorAll('[data-set]');let mode='study';
+modes.forEach(b=>b.addEventListener('click',()=>{notes.classList.remove(mode);mode=b.dataset.set;notes.classList.add(mode);modes.forEach(m=>m.setAttribute('aria-pressed',m===b));strip()}));
 
-// ---- ECG with the heart sounds under it. Times are in milliseconds from the QRS.
+// ---- The action potential, drawn to scale: milliseconds across, millivolts up
 const sv=document.getElementById('strip');
-const bump=(t,at,w,h)=>h*Math.exp(-(((t-at)/w)**2));
-const ecg=t=>bump(t,-130,28,10)-bump(t,-22,7,7)+bump(t,0,9,56)-bump(t,22,8,14)+bump(t,275,46,16);
-const sounds=[[-75,20,8],[50,26,28],[355,19,24],[505,24,10]],split=[[-75,20,8],[50,26,28],[345,12,22],[400,12,17],[505,24,10]];
+const P=[[0,-70],[1.15,-70],[1.55,-55],[1.8,0],[1.98,30],[2.2,4],[2.5,-52],[2.85,-78],[3.15,-80],[3.8,-74],[4.5,-70.5],[5.4,-70]];
+const slope=P.map((p,i)=>{if(!i||i===P.length-1)return 0;const l=(p[1]-P[i-1][1])/(p[0]-P[i-1][0]),r=(P[i+1][1]-p[1])/(P[i+1][0]-p[0]);return l*r<=0?0:2*l*r/(l+r)});
+const volt=t=>{let i=P.findIndex(p=>p[0]>t)-1;if(i<0)return -70;const[a,b]=[P[i],P[i+1]],h=b[0]-a[0],u=(t-a[0])/h,v=u*u,w=v*u;return(2*w-3*v+1)*a[1]+(w-2*v+u)*h*slope[i]+(3*v-2*w)*b[1]+(w-v)*h*slope[i+1]};
+const words={study:['Rest','Depolarization','Repolarization','After-hyperpolarization'],exam:['-70 mV','Sodium in','Potassium out','Slow potassium channels'],story:['All is quiet','Sodium rushes in','Potassium leaves','It overshoots, then settles']};
+let sx,sy,dot,tail,t0=0,t1=5.4;
 function strip(){
-  const w=sv.clientWidth,h=210,edge=w<700?6:20,from=-210,to=w<700?610:1500,sx=t=>edge+(t-from)/(to-from)*(w-edge*2),e0=78,s0=142;
-  let a='',b='';
-  for(let i=0;i<=1400;i++){
-    const t=from+(to-from)*i/1400,beat=t>640?1:0,u=t-beat*850,list=beat?split:sounds;
-    a+=(i?'L':'M')+sx(t).toFixed(1)+' '+(e0-ecg(u)).toFixed(1);
-    let v=0;for(const[at,wd,am]of list)v+=bump(u,at,wd,am)*Math.sin((u-at)*.34+1);
-    b+=(i?'L':'M')+sx(t).toFixed(1)+' '+(s0-v).toFixed(1);
-  }
-  const lab=(t,n,s)=>`<text x="${sx(t)}" y="188" text-anchor="middle">${n}</text>`+(s&&!isExam()?`<text class="sub" x="${sx(t)}" y="206" text-anchor="middle">${s}</text>`:'');
-  let L=lab(-82,'S4')+lab(50,'S1')+lab(355,'S2')+lab(505,'S3');
-  if(w>=700)L+=lab(768,'S4')+lab(900,'S1')+lab(1222,'S2','splits on inspiration')+lab(1355,'S3');
-  sv.setAttribute('viewBox',`0 0 ${w} ${h}`);sv.innerHTML=`<path class="ecg" d="${a}"/><path class="snd" d="${b}"/>${L}`;
+  const w=sv.clientWidth,h=230,e=w<700?2:20;[t0,t1]=w<700?[-1,4.5]:[0,5.4];sx=t=>e+(t-t0)/(t1-t0)*(w-e*2);sy=v=>24+(40-v)/125*(h-52);
+  let d='';for(let i=0;i<=500;i++){const t=t0+(t1-t0)*i/500;d+=(i?'L':'M')+sx(t).toFixed(1)+' '+sy(volt(t)).toFixed(1)}
+  const k=words[mode],tx=(x,y,s,a,c='')=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}"${c?` class="${c}"`:''}>${s}</text>`;
+  sv.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  sv.innerHTML=`<path class="lvl" d="M${sx(t0)} ${sy(-55)}H${sx(t1)}"/><path class="ecg" d="${d}"/><path class="snd" d="${d}"/><circle class="dot" r="5"/>`
+   +tx(sx(t0),sy(-70)+22,k[0],'start')+tx(sx(1.7)-12,sy(-8),k[1],'end')+tx(sx(2.24)+14,sy(-8),k[2],'start')+tx(sx(2.9),sy(-80)+22,k[3],w<700?'middle':'start')
+   +tx(sx(1.98)+12,sy(30)-4,'+30 mV','start','sub')+tx(sx(t1),sy(-55)-7,'Threshold, -55 mV','end','sub');
+  dot=sv.querySelector('.dot');tail=sv.querySelector('.snd');run(still?t1:now);
 }
-const fit=new ResizeObserver(strip);fit.observe(sv);
+let now=0,on=false,was=0;
+const run=t=>{now=t;const u=Math.min(t,t1);dot.setAttribute('cx',sx(u));dot.setAttribute('cy',sy(volt(u)));dot.style.opacity=still||t>t1?0:1;
+  const L=tail.getTotalLength();let a=0,b=L;for(let i=0;i<14;i++){const m=(a+b)/2;tail.getPointAtLength(m).x<sx(u)?a=m:b=m}tail.style.strokeDasharray=`${a} ${L+9}`};
+const tick=q=>{if(!on)return;run(t0+(now-t0+Math.min(60,q-was)/1000*(now>1.1&&now<3.2?.62:1.3))%(t1+2-t0));was=q;requestAnimationFrame(tick)};
+new ResizeObserver(strip).observe(sv);
+if(!still)new IntersectionObserver(([e])=>{const go=e.isIntersecting&&!on;on=e.isIntersecting;if(go){was=performance.now();requestAnimationFrame(tick)}}).observe(sv);
 
 // ---- Ask TARIVA examples
 const tabs=[...document.querySelectorAll('[role=tab]')],clip=document.querySelector('#o2 video');
@@ -31,6 +34,9 @@ tabs.forEach((t,i)=>{
   t.addEventListener('click',()=>pick(t));
   t.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()});
 });
+
+const tones=document.querySelectorAll('[data-say]');
+tones.forEach(b=>b.addEventListener('click',()=>{tones.forEach(t=>t.setAttribute('aria-pressed',t===b));document.querySelectorAll('[data-said]').forEach(p=>p.hidden=p.dataset.said!==b.dataset.say)}));
 
 // ---- The liver clip plays while it's on screen, unless paused by hand
 const reel=document.getElementById('reel'),hold=document.getElementById('hold');let held=still;
