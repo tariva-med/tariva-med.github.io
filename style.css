@@ -1,7 +1,7 @@
 @font-face{font-family:"Red Hat Display";font-weight:300 900;src:url(fonts/red-hat-display-latin-wght-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Red Hat Text";font-weight:300 700;src:url(fonts/red-hat-text-latin-wght-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Logo;font-weight:700;src:url(fonts/lato-logo.woff2) format("woff2")}
-@font-face{font-family:Icons;src:url(fonts/icons.woff2?v=3) format("woff2")}
+@font-face{font-family:Icons;src:url(fonts/icons.woff2?v=4) format("woff2")}
 @font-face{font-family:IconsFill;src:url(fonts/icons-fill.woff2) format("woff2")}
 :root{color-scheme:light;--ink:#0a1730;--mute:#4b5a75;--line:#dbe3f0;--blue:#1650e6;--deep:#050b18;--sky:#7fbcff;--ember:#b14a10;--pad:clamp(20px,5vw,56px);--head:"Red Hat Display",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
