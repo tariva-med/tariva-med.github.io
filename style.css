@@ -166,7 +166,7 @@ footer .c{grid-column:1/-1;border-top:1px solid #1a2843;padding-top:20px;margin:
 @media(max-aspect-ratio:1/1){
   .view{background:radial-gradient(90% 46% at 50% 34%,#0c2a75,var(--deep))}
   .flat .view{background-size:auto 74%;background-position:73% 0;background-repeat:no-repeat}
-  .steps{display:grid;height:390vh;height:390svh}.step{grid-area:1/1;align-self:start;position:sticky;top:0;height:100vh;height:100svh;min-height:0;align-items:flex-start;padding-top:59vh;padding-top:59svh}.step+.step{opacity:0;padding-top:65vh;padding-top:65svh}
+  .steps{display:grid;height:480vh;height:480svh}.step{grid-area:1/1;align-self:start;position:sticky;top:0;height:100vh;height:100svh;min-height:0;align-items:flex-start;padding-top:59vh;padding-top:59svh}.step+.step{opacity:0;padding-top:65vh;padding-top:65svh}
   .flat .steps{display:block;height:auto}.flat .step{position:static;opacity:1!important;visibility:visible!important}
   .steps .txt{max-width:34em}.step p{margin-top:10px}.step .act{margin-top:18px}.step .small{margin-top:12px}
   .view::after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(transparent,rgba(5,11,24,.86) 26%,var(--deep) 60%)}

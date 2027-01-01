@@ -1,4 +1,4 @@
-// The 3D stage: a phone, a second phone, a tablet and the TARIVA hologram.
+// The 3D stage: three phones, a tablet, the TARIVA hologram and a real 3D heart.
 // The page's scroll position moves them from one pose to the next.
 import * as T from './three.min.js';
 
@@ -15,7 +15,7 @@ const scene=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,60);cam.position.z
 {
   const room=new T.Scene();room.add(new T.Mesh(new T.SphereGeometry(20,24,16),new T.MeshBasicMaterial({color:0x05080f,side:T.BackSide})));
   const box=(w,h,x,y,z,c,k)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);room.add(m)};
-  box(3,14,-9,2,4,0xffffff,7);box(2,12,10,1,2,0x7fb4ff,9);box(14,2.5,0,10,3,0xffffff,5);box(10,2,2,-9,4,0x2f6bff,3);box(2.4,8,4,3,11,0xffffff,1.6);
+  box(3,14,-9,2,4,0xffffff,7);box(2,12,10,1,2,0x7fb4ff,9);box(14,2.5,0,10,3,0xffffff,5);box(10,2,2,-9,4,0x2f6bff,3);box(2.4,8,4,3,11,0xffffff,.45);
   const pm=new T.PMREMGenerator(gl);scene.environment=pm.fromScene(room,.02).texture;pm.dispose();
 }
 const key=new T.DirectionalLight(0xffffff,1.6);key.position.set(-3,4,6);scene.add(key);
@@ -61,8 +61,8 @@ function phone(tex){
   for(const y of[.13,-.13]){const l=new T.Mesh(new T.CylinderGeometry(.095,.095,.05,32),metal),k=new T.Mesh(new T.CylinderGeometry(.075,.075,.054,32),lens);for(const c of[l,k]){c.rotation.x=Math.PI/2;c.position.set(W/2-.24,H/2-.35+y,-d/2-.032);g.add(c)}}
   return g;
 }
-const tex={assistant:pic('img/screen-assistant.webp'),note:pic('img/screen-note.webp'),exam:pic('img/screen-exam.webp'),home:pic('img/screen-home.webp?v=2')};
-const A=phone(tex.assistant),B=phone(tex.exam);
+const tex={};for(const k of['assistant','study','exam','story','anatomy','word','topic'])tex[k]=pic(`img/screen-${k}.webp?v=3`);
+const A=phone(tex.assistant),B=phone(tex.exam),C=phone(tex.story);
 
 // The tablet plays a silent loop of the liver video
 const film=document.createElement('video');Object.assign(film,{muted:true,loop:true,playsInline:true,preload:'auto',src:'media/liver-tablet.mp4'});film.setAttribute('playsinline','');film.setAttribute('muted','');
@@ -97,22 +97,34 @@ const pool=new T.Mesh(new T.PlaneGeometry(1.1,1.1),new T.ShaderMaterial({transpa
 pool.position.set(0,.02,.0505);pool.renderOrder=1;A.add(pool);
 beam.renderOrder=4;holo.traverse(o=>{o.renderOrder=5});
 
-// ---- Poses: [x, y, z, turn x, turn y, turn z, size]
+// ---- The heart from the app's 3D anatomy. It arrives after the page has settled.
+const heart=new T.Group(),beat=new T.Group(),halo=flare(0x1fb6a6,1.5);halo.material.depthTest=true;halo.position.z=-1.1;heart.add(halo,beat);heart.visible=false;scene.add(heart);
+const fetchHeart=()=>fetch('media/heart.bin?v=2').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>{
+  const[n,m]=new Uint32Array(b,0,2),q=new Int16Array(b,8,n*3),ix=new Uint16Array(b,8+n*6,m),no=new Int8Array(b,8+n*6+m*2,n*3),c=new Uint8Array(b,8+n*6+m*2+n*3,n);
+  const tint=[0xd4232e,0x2f62dc,0xa34a42,0x8a2622].map(x=>new T.Color(x)),col=new Float32Array(n*3);for(let i=0;i<n;i++)tint[c[i]].toArray(col,i*3);
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(Float32Array.from(q,v=>v/32767),3));g.setAttribute('normal',new T.Float32BufferAttribute(Float32Array.from(no,v=>v/127),3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(Array.from(ix));
+  beat.add(new T.Mesh(g,new T.MeshPhysicalMaterial({vertexColors:true,roughness:.5,metalness:0,clearcoat:.55,clearcoatRoughness:.3,envMapIntensity:.9,side:T.DoubleSide})));draw(true)}).catch(()=>{});
+document.readyState==='complete'?setTimeout(fetchHeart,400):addEventListener('load',()=>setTimeout(fetchHeart,400));
+const pulse=t=>{const p=t/1000%1.05,b=(a,w)=>Math.exp(-(((p-a)/w)**2));return b(.12,.07)*.045+b(.36,.08)*.028};
+
+// ---- Poses: [x, y, z, turn x, turn y, turn z, size]. A phone that changes what it
+// shows turns right round on the way. H is the heart: [x, y, z, size].
 const off=(x,y=0)=>[x,y,-3,0,0,0,.8];
 const wide=[
-  {A:[.86,-.1,1.1,-.06,.4,.03,.94],B:off(6),T:[2.2,.24,-.9,.03,-.4,0,.98],h:[1,.42,.76],mood:0},
-  {A:[.72,.02,.7,-.04,.34,.02,1],B:[2.02,-.06,.2,-.04,-.32,-.02,1],T:[8,.4,-2,0,-1.2,0,.9],h:[0,.2,.5],mood:.55,a:'note'},
-  {A:[-5,-.4,-2,0,1,0,.9],B:[7,0,-2,0,-1,0,.9],T:[1.52,.02,.3,.03,-.3,0,1],h:[0,.2,.5],mood:0,a:'note'},
-  {A:[1.5,-.84,.5,-1.08,0,.34,1],B:off(6),T:[7,.4,-3,0,-1,0,.9],h:[1,.96,1.16],mood:0}];
+  {A:[.86,-.1,1.1,-.06,.4,.03,.94],B:off(6),C:off(7),T:[2.2,.24,-.9,.03,-.4,0,.98],H:[1,0,1,0],h:[1,.42,.76],tone:0x1b56d8},
+  {A:[.5,.05,0,-.03,.4,.02,.86],B:[1.5,-.04,.5,-.03,.1,0,.86],C:[2.54,.05,0,-.03,-.2,-.02,.86],T:[8,.4,-2,0,-1.2,0,.9],H:[1,0,1,0],h:[0,.2,.5],tone:0x5a2fc0,a:'study'},
+  {A:[.98,-.08,.1,-.04,.5,.03,1],B:off(6),C:off(7),T:[8,.4,-2,0,-1.2,0,.9],H:[2.06,.02,1,.72],h:[0,.2,.5],tone:0x0c7d78,a:'anatomy'},
+  {A:[.94,-.04,.9,-.04,.3,.02,.96],B:[2.1,.04,-.1,-.03,-.3,-.02,.98],C:off(7),T:[8,.4,-2,0,-1.2,0,.9],H:[5.4,.4,0,.3],h:[0,.2,.5],tone:0x1b56d8,a:'word',b:'topic'},
+  {A:[1.5,-.84,.5,-1.08,0,.34,1],B:off(6),C:off(7),T:[7,.4,-3,0,-1,0,.9],H:[6,.4,0,0],h:[1,.96,1.16],tone:0x1b56d8}];
 const tall=[
-  {A:[-.34,.66,.6,-.05,.32,.02,.66],B:off(4),T:[.66,.94,-1.7,.03,-.34,0,.78],h:[1,.42,.76],mood:0},
-  {A:[-.47,.56,.4,-.03,-.16,.015,.75],B:[.48,.5,.1,-.03,-.2,-.015,.79],T:[2.5,.6,-2,0,-1.2,0,.6],h:[0,.2,.5],mood:.55,a:'note'},
-  {A:[-2,.4,-2,0,1,0,.6],B:[2.2,.5,-2,0,-1,0,.6],T:[0,.56,.2,.04,-.16,0,.655],h:[0,.2,.5],mood:0,a:'note'},
-  {A:[0,-.04,.4,-1.08,0,.3,.78],B:off(4),T:[4,.6,-3,0,-1,0,.6],h:[1,.96,1.16],mood:0}];
+  {A:[-.34,.66,.6,-.05,.32,.02,.66],B:off(4),C:off(5),T:[.66,.94,-1.7,.03,-.34,0,.78],H:[0,.6,1,0],h:[1,.42,.76],tone:0x1b56d8},
+  {A:[-.56,.6,-.3,-.03,.34,.02,.6],B:[0,.52,.5,-.03,0,0,.64],C:[.56,.6,-.3,-.03,-.34,-.02,.6],T:[2.5,.6,-2,0,-1.2,0,.6],H:[0,.6,1,0],h:[0,.2,.5],tone:0x5a2fc0,a:'study'},
+  {A:[-.42,.56,-.1,-.03,.42,.03,.72],B:off(4),C:off(5),T:[2.5,.6,-2,0,-1.2,0,.6],H:[.36,.58,.9,.4],h:[0,.2,.5],tone:0x0c7d78,a:'anatomy'},
+  {A:[-.3,.54,.5,-.03,.2,.015,.72],B:[.52,.6,-.3,-.03,-.24,-.015,.7],C:off(5),T:[2.5,.6,-2,0,-1.2,0,.6],H:[2.6,.6,0,.2],h:[0,.2,.5],tone:0x1b56d8,a:'word',b:'topic'},
+  {A:[0,-.04,.4,-1.08,0,.3,.78],B:off(4),C:off(5),T:[4,.6,-3,0,-1,0,.6],H:[3,.6,0,0],h:[1,.96,1.16],tone:0x1b56d8}];
+for(const p of[...wide,...tall])p.tone=raw(p.tone);
 let poses=wide,w=0,h=0,seen=true,first=true,px=0,py=0,mx=0,my=0,last=0,pos=0;
-const put=(o,a,b,t,i,q)=>{const v=a.map((n,k)=>lerp(n,b[k],t)),f=i*.012;o.position.set(v[0],v[1]+Math.sin(q*.0009+i*2)*.022,v[2]);o.rotation.set(v[3]+my*.1+Math.sin(q*.0006+i)*f,v[4]+mx*.16+Math.cos(q*.0005+i)*f,v[5]);o.scale.setScalar(v[6]);o.visible=Math.abs(v[0])<(poses===tall?2.6:4.9)};
-const blue=raw(0x1b56d8),ember=raw(0xa84a18);
-
+const put=(o,a,b,t,i,q,turn=0)=>{const v=a.map((n,k)=>lerp(n,b[k],t)),f=i*.012;o.position.set(v[0],v[1]+Math.sin(q*.0009+i*2)*.022,v[2]);o.rotation.set(v[3]+my*.1+Math.sin(q*.0006+i)*f,v[4]+mx*.16+Math.cos(q*.0005+i)*f+turn,v[5]);o.scale.setScalar(v[6]);o.visible=Math.abs(v[0])<(poses===tall?2.6:4.9)};
 
 // On phones the captions share one spot and fade from one to the next
 const caps=[...document.querySelectorAll('.step')];
@@ -130,8 +142,12 @@ function draw(force,t=last){
   captions(want);
   pos=still.matches||first?want:lerp(pos,want,.14);first=false;px+=(mx-px)*.06;
   const i=Math.min(max-1,Math.floor(pos)),e=smooth(clamp((pos-i-.18)/.64,0,1)),a=poses[i],b=poses[i+1],q=still.matches?0:t;
-  put(A,a.A,b.A,e,1,q);put(B,a.B,b.B,e,2,q);put(tab,a.T,b.T,e,3,q);
+  const swap=(a.a||'')!==(b.a||'')&&!still.matches?e*Math.PI*2:0;   // the screen changes while its back is to you
+  put(A,a.A,b.A,e,1,q,swap);put(B,a.B,b.B,e,2,q);put(C,a.C,b.C,e,4,q);put(tab,a.T,b.T,e,3,q);
   A.userData.screen.material.map=tex[(e<.5?a.a:b.a)||'assistant'];
+  B.userData.screen.material.map=tex[(e<.5?a.b||b.b:b.b||a.b)||'exam'];
+  const H=a.H.map((n,k)=>lerp(n,b.H[k],e)),there=H[3]>.02&&beat.children.length>0&&Math.abs(H[0])<4.6;heart.visible=there;
+  if(there){heart.position.set(H[0],H[1]+Math.sin(q*.0008)*.03,H[2]);heart.scale.setScalar(H[3]*(1+(still.matches?0:pulse(q))));beat.rotation.set(.08+my*.2,(still.matches?-.25:Math.sin(q*.00036)*.6+.05)+mx*.5+(1-clamp(H[3]/.4,0,1))*2,0);halo.material.uniforms.a.value=.34}
   const o=lerp(a.h[0],b.h[0],smooth(clamp(a.h[0]>b.h[0]?e*2.2:e*2.2-1.2,0,1)));
   holo.visible=beam.visible=pool.visible=o>.01;holo.position.set(0,.03,lerp(a.h[1],b.h[1],e));holo.scale.setScalar(lerp(a.h[2],b.h[2],e)*(.55+.45*o));
   const s=q*.00022;outer.rotation.set(.4,s,0);inner.rotation.set(-.3,-s*1.7,0);
@@ -139,7 +155,7 @@ function draw(force,t=last){
   beam.position.z=.05+holo.position.z*.42;beam.scale.set(1,holo.position.z*1.05,1);
   rings.forEach((r,k)=>{r.rotation.z+=still.matches?0:(k%2?-.004:.003);r.material.opacity=r.userData.o*o});
   crew.forEach(g=>{const n=s*2.2+g.userData.o;g.position.set(Math.cos(n)*.82,Math.sin(n)*.2,Math.sin(n)*.78);g.children[1].rotation.y=s*8;for(const c of g.children)c.material.uniforms.a.value=o});
-  back.material.uniforms.c.value.copy(blue).lerp(ember,lerp(a.mood,b.mood,e));
+  back.material.uniforms.c.value.copy(a.tone).lerp(b.tone,e);
   gl.render(scene,cam);stage.classList.add('lit');
 }
 const loop=t=>{if(!seen)return;last=t;draw(false,t);requestAnimationFrame(loop)};
