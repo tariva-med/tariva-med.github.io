@@ -1,3 +1,4 @@
+[["M","Hematologic diseases caused by structural or functional defects of [[blood proteins]]."]]
 [["M","Electrophoresis applied to [[blood proteins]]."]]
 [["M","Proteins that are present in blood serum, including [[serum albumin]]; [[blood coagulation factors]]; and many other types of proteins."]]
 [["M","A specialized transport barrier, in the EYE, formed by the retinal pigment [[epithelium]], and the [[endothelium]] of the [[blood vessels]] of the [[retina]]. [[Tight junctions]] joining adjacent cells keep the barrier between cells continuous."]]
@@ -109,7 +110,7 @@
 [["M","A general pattern of body weight gain or loss over many years. Weight change trajectory is influenced by several determinants in children and adults."]]
 [["M","Measurements of the height, weight, length, area, etc., of the human and animal body or its parts."]]
 [["M","Approaches that emphasize manipulation and realignment of the body's structure in order to improve function as well as mental outlook."]]
-[["N","A minimally-invasive surgical technique that uses a robot is aid in the partial or complete removal of the esophagus."],["M","A plant genus of the family [[Urticaceae]]. Members contain cryptopleurine, beta-sitosterol, daucosterol and 19 alpha-hydroxyursolic acid."]]
+[["M","A plant genus of the family [[Urticaceae]]. Members contain cryptopleurine, beta-sitosterol, daucosterol and 19 alpha-hydroxyursolic acid."]]
 [["M","A plant genus. The root used in Thai cooking. Members contain [[Chalcones]]."]]
 [["M","On-going studies of a biracial, semi-rural community in the South with focus on the impact of vascular and metabolic changes on health throughout the lifespan."]]
 [["N","An autosomal dominant condition caused by mutation(s) in the ASXL1 gene, encoding putative polycomb group protein ASXL1. It is characterized by severe intrauterine growth retardation, profound mental retardation, craniofacial dysmorphisms, and flexion deformities of the upper limbs."]]
@@ -397,4 +398,3 @@
 [["N","An artery arising from the bifurcation of the brachiocephalic artery, either the right common carotid artery or the right subclavian artery."]]
 [["N","Narrowing of the lumen of the right or left pulmonary artery branch."]]
 [["M","Amino acids which have a branched carbon chain."]]
-[["M","Oligosaccharides containing various types of glycosidic linkages that yield branching or antennae. The number of antennae (such as bi-, tri-, tetra-, or penta-antennary) in the oligosaccharides on the [[proteoglycans]]; [[glycoproteins]]; or [[lipopolysaccharides]] contribute to their biological activities, such as receptor binding and metabolism."]]

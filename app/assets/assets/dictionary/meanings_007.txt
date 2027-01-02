@@ -1,3 +1,4 @@
+[["M","A synthetic prostaglandin E analog that protects the gastric mucosa, prevents ulceration, and promotes healing of peptic ulcers. The protective effect is independent of acid inhibition. It is also a potent inhibitor of pancreatic function and can inhibit the growth of experimental tumors."]]
 [["N","A semisynthetic aminoglycoside antibiotic derived from dibekacin with activity against both gram-positive and gram-negative bacteria. Arbekacin is most commonly used in the treatment of multi-resistant bacterial infections."]]
 [["N","A non-taxonomic grouping of viruses that are transmitted through an arthropod vector and replicate in a vertebrate host. These include a variety of species from the families Bunyaviridae, Flaviviridae and Reoviridae."]]
 [["N","A viral infection that is transmitted by an arthropod."],["M","Infections caused by arthropod-borne viruses, general or unspecified."]]
@@ -78,7 +79,7 @@
 [["M","Nitro-phenanthrenes occurring in [[Aristolochiaceae]] and other plants. They derive from stephanine ([[Aporphines]]) by oxidative ring cleavage. The nitro group is a reactive alkylator ([[alkylating agents]]) that binds to biological macromolecules. Ingestion by humans is associated with nephropathy ([[nephritis]]). There is no relationship to the similar named aristolochene ([[sesquiterpenes]])."]]
 [["G","A statistics term. The average value in a set of measurements. The mean is the sum of a set of numbers divided by how many numbers are in the set."]]
 [["M","Genus of the family Ariidae (sea catfishes)."]]
-[["N","A specific treatment plan within a clinical trial that describes the activities a subject will be involved in as he or she progresses through the study."],["M","The superior part of the upper extremity between the [[shoulder]] and the [[elbow]]."]]
+[["N","The portion of the upper extremity between the shoulder and the elbow. For clinical purposes this term is also used to refer to the whole superior limb."],["M","The superior part of the upper extremity between the [[shoulder]] and the [[elbow]]."]]
 [["M","The bones of the free part of the upper extremity including the [[humerus]]; [[radius]]; and [[ulna]]."]]
 [["M","General or unspecified injuries involving the [[upper arm]] and the [[forearm]]."]]
 [["N","A sensation of discomfort emanating from the humerus or its supporting structures."]]
@@ -397,4 +398,3 @@
 [["N","With a binding, contracting action on mucous membranes, skin, and other tissues, Astringent substances reduce irritation and inflammation; create a barrier against infection; help wounds and burns to heal; arrest secretion; and control bleeding."],["M","Agents, usually topical, that cause the contraction of tissues for the control of bleeding or secretions."]]
 [["G","A large, star-shaped cell that holds nerve cells in place and helps them develop and work the way they should. An astrocyte is a type of glial cell."],["N","A heterogeneous group of specialized neuroglial cells with many diverse supporting roles in the structure, function, and homeostasis of the central nervous system."]]
 [["N","A glial tumor of the brain or spinal cord showing astrocytic differentiation. It includes the following clinicopathological entities: pilocytic astrocytoma, diffuse astrocytoma, anaplastic astrocytoma, pleomorphic xanthoastrocytoma, subependymal giant cell astrocytoma, and glioblastoma."]]
-[["G","A tumor that begins in the brain or spinal cord in small, star-shaped cells called astrocytes."],["N","A tumor of the brain or spinal cord showing astrocytic differentiation. It includes the following clinicopathological entities: pilocytic astrocytoma, diffuse astrocytoma, anaplastic astrocytoma, pleomorphic xanthoastrocytoma, and subependymal giant cell astrocytoma."]]

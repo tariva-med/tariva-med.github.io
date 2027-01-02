@@ -1,3 +1,4 @@
+[["G","A tumor that begins in the brain or spinal cord in small, star-shaped cells called astrocytes."],["N","A tumor of the brain or spinal cord showing astrocytic differentiation. It includes the following clinicopathological entities: pilocytic astrocytoma, diffuse astrocytoma, anaplastic astrocytoma, pleomorphic xanthoastrocytoma, and subependymal giant cell astrocytoma."]]
 [["N","An aminoglycoside antibiotic isolated from Micromonospora olivasterospora with antibacterial activity. Astromicin contains an epi-purpurosamine disaccharide backbone."]]
 [["N","The sulfate salt form of astromicin, an aminoglycoside antibiotic isolated from Micromonospora olivasterospora with antibacterial activity. Astromicin contains an epi-purpurosamine disaccharide backbone."]]
 [["M","Aggregates of matter in outer space."]]
@@ -397,4 +398,3 @@
 [["M","A response to a cue that is instrumental in avoiding a noxious experience."]]
 [["N","A disorder characterized by an enduring pattern of avoidance of social situations and interpersonal contact due to overwhelming feelings of social inadequacy and a hypersensitivity to negative evaluation or rejection."]]
 [["N","A genus of negative-sense viruses in the subfamily paramyxovirinae that infect birds."],["M","A genus in the subfamily [[paramyxovirinae]], family [[Paramyxoviridae]], causing disease in domestic fowl. There are many species, the most well-known being avian paramyxovirus 1 ([[Newcastle disease virus]])."]]
-[["M","Infections with viruses of the genus [[Avulavirus]], family [[Paramyxoviridae]]. This includes [[Newcastle disease]] and other infections of domestic fowl."]]

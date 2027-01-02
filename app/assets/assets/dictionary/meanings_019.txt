@@ -1,3 +1,5 @@
+[["M","Cell surface proteins that bind cholecystokinin (CCK) with high affinity and trigger intracellular changes influencing the behavior of cells. Cholecystokinin receptors are activated by [[Gastrin]] as well as by CCK-4; CCK-8; and CCK-33. Activation of these receptors evokes secretion of [[amylase]] by pancreatic acinar cells, acid and [[pepsin]] by stomach mucosal cells, and contraction of the [[pylorus]] and [[gallbladder]]. The role of the widespread CCK receptors in the central nervous system is not well understood."]]
+[["M","Presence or formation of [[gallstones]] in the [[gallbladder]]."]]
 [["N","A surgical procedure to create an opening in the gallbladder, usually for placing a catheter to drain excess bile and fluids."],["M","Establishment of an opening into the gallbladder either for drainage or surgical communication with another part of the digestive tract, usually the duodenum or jejunum."]]
 [["N","Cystic dilatation of the hepatic duct or bile duct."],["M","A congenital anatomic malformation of a bile duct, including cystic dilatation of the extrahepatic bile duct or the large intrahepatic bile duct. Classification is based on the site and type of dilatation. Type I is most common."]]
 [["M","Characterized by the fusiform or saccular dilatation of the [[common bile duct]]."]]
@@ -396,5 +398,3 @@
 [["N","The 60 to 80 radiating pigmented ridges that form a frilled circle around the eye lens behind the iris."]]
 [["M","Genetic disorders caused by defects in genes related to the primary [[cilium]]; [[basal body]]; or [[centrosome]]. Primary features may include obesity, SKELETAL DYSPLASIA; [[polydactyly]] and malformations that primarily involve the liver, eye or kidneys."]]
 [["M","A phylum of [[eukaryotes]] characterized by the presence of cilia at some time during the life cycle. It comprises three classes: [[Kinetofragminophorea]]; [[Oligohymenophorea]]; and [[Polymenophorea]]."]]
-[["M","Infections with protozoa of the phylum [[Ciliophora]]."]]
-[["N","An organelle that protrudes outward from the cell body. It consists of a specialized arrangement of 9 doublet microtubules in a ring with or without a core of 2 microtubules and is enclosed in a plasma membrane coat. Motile cilia contain the motor protein dynein."]]

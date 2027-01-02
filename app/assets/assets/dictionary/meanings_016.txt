@@ -1,3 +1,5 @@
+[["M","The removal of a cataractous [[crystalline lens]] from the eye."]]
+[["M","Inflammation of a mucous membrane with increased flow of mucous in humans or animals. Catarrh is used mostly in a historical context."]]
 [["M","An acute or prolonged illness usually considered to be life-threatening or with the threat of serious residual disability. Treatment may be radical and is frequently costly."]]
 [["M","Cognitive and emotional processes encompassing magnification of pain-related stimuli, feelings of helplessness, and a generally pessimistic orientation."]]
 [["M","A type of schizophrenia characterized by abnormality of motor behavior which may involve particular forms of stupor, rigidity, excitement or inappropriate posture."]]
@@ -396,5 +398,3 @@
 [["N","A cell division process consisting of a complex series of events or phases (prophase, prometaphase, metaphase, anaphase, telophase) by means of which two daughter nuclei normally receive identical complements of the chromosomes and DNA content characteristic of the original somatic cells of the species. Part of the process by which the body grows and replaces cells. Although used interchangeably with cell division, strictly speaking the term mitosis refers to nuclear division; cytokinesis refers to division of the cytoplasm. In some cells, as in many fungi and the fertilized eggs of many insects, nuclear division occurs within the cell unaccompanied by division of the cytoplasm and formation of daughter cells."],["M","The process by which the [[cell nucleus]] is divided."]]
 [["M","The quality of surface form or outline of the [[cell nucleus]]."]]
 [["M","The quantity of volume or surface area of a [[cell nucleus]]."]]
-[["M","Structures that are part of or contained in the [[cell nucleus]]."]]
-[["N","A cell sample collected and compacted by centrifugation of a liquid suspension."]]

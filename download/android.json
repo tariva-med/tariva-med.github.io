@@ -1,11 +1,13 @@
 {
- "build": 64,
- "url": "https://med.tarivaholdings.com/download/tariva-med.apk?v=64",
- "size": 69627823,
- "sha256": "00cf01abafbc2810802f6c47bec7f0695eb7c62e27c982c439ff76b134900215",
+ "build": 65,
+ "url": "https://med.tarivaholdings.com/download/tariva-med.apk?v=65",
+ "size": 70393495,
+ "sha256": "124c3cecbd6241175aeb05e335b7edd7796274b946435abd67a1b3e63f0d8b68",
  "notes": [
-  "Each topic shows only the ways to learn it that fit",
-  "OSCE stations appear on clinical topics, and clinical sounds on heart and lung topics",
-  "Virtual reality is planned for every topic, with a class you can sit in"
+  "Look up a body part and see it turn in 3D, such as Liver or Femur",
+  "Over 2,000 other words now show a diagram or picture",
+  "A bell on the home page collects new notes, app updates and messages",
+  "Word of the day can arrive as a daily notification, or sit on your home screen as a widget (Settings)",
+  "Some short words, such as Hip and Arm, showed the wrong meaning. They are right now"
  ]
 }

@@ -1,3 +1,4 @@
+[["N","The tissue that forms the bile duct wall. It is lined by epithelium."]]
 [["G","A tube through which bile passes in and out of the liver."],["N","Any of the ducts conveying bile between the liver and the intestine, including hepatic, cystic, and common bile duct."],["M","The channels that collect and transport the bile secretion from the [[bile canaliculi]], the smallest branch of the [[biliary tract]] in the [[liver]], through the bile ductules, the bile ducts out the liver, and to the [[gallbladder]] for storage."]]
 [["N","Colored compounds that result from the digestion of certain porphyrins and are excreted in the bile."],["M","Linear [[tetrapyrroles]] that give a characteristic color to [[bile]] including: [[Bilirubin]]; [[biliverdin]]; and bilicyanin."]]
 [["M","Retrograde bile flow. Reflux of bile can be from the duodenum to the stomach ([[Duodenogastric reflux]]); to the esophagus ([[gastroesophageal reflux]]); or to the [[pancreas]]."]]
@@ -397,4 +398,3 @@
 [["N","The act of determining an individual's diastolic and systolic blood pressures."]]
 [["M","Devices for continuously measuring and displaying the arterial blood pressure."]]
 [["N","Any natural or synthetic composition that replicates the structure or function of a native component of blood."]]
-[["M","Hematologic diseases caused by structural or functional defects of [[blood proteins]]."]]
