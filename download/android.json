@@ -1,13 +1,9 @@
 {
- "build": 65,
- "url": "https://med.tarivaholdings.com/download/tariva-med.apk?v=65",
- "size": 70393495,
- "sha256": "124c3cecbd6241175aeb05e335b7edd7796274b946435abd67a1b3e63f0d8b68",
+ "build": 67,
+ "url": "https://med.tarivaholdings.com/download/tariva-med.apk?v=67",
+ "size": 70393475,
+ "sha256": "69cddb95e49cdfe37a26e7a4505b0751f551b6781a3562d35dc48bc4e7518ad9",
  "notes": [
-  "Look up a body part and see it turn in 3D, such as Liver or Femur",
-  "Over 2,000 other words now show a diagram or picture",
-  "A bell on the home page collects new notes, app updates and messages",
-  "Word of the day can arrive as a daily notification, or sit on your home screen as a widget (Settings)",
-  "Some short words, such as Hip and Arm, showed the wrong meaning. They are right now"
+  "Word of the day is shorter: a sentence or two, so all of it fits on the widget and in the notification"
  ]
 }

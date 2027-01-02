@@ -36,7 +36,7 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
   const get = window.fetch, mine = new URL('assets/', document.baseURI).href;
   window.fetch = (what, how) => {
     const url = typeof what === 'string' || what instanceof URL ? new URL(what, document.baseURI).href : '';
-    return url.startsWith(mine) && !url.includes('?') ? get(url + '?v=65', how) : get(what, how);
+    return url.startsWith(mine) && !url.includes('?') ? get(url + '?v=67', how) : get(what, how);
   };
 })();
 </script>
@@ -57,8 +57,8 @@ html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;backgrou
   addEventListener('touchend', () => { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u) } catch (e) {} }, { once: true, capture: true });
 })();
 </script>
-<script src="hey_tariva.js?v=8c871385"></script>
-<script src="anatomy.js?v=8c871385"></script>
-<script src="flutter_bootstrap.js?v=8c871385" async></script>
+<script src="hey_tariva.js?v=9dbf5fc6"></script>
+<script src="anatomy.js?v=9dbf5fc6"></script>
+<script src="flutter_bootstrap.js?v=9dbf5fc6" async></script>
 </body>
 </html>
